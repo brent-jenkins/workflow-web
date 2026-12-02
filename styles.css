@@ -440,6 +440,7 @@ p { margin: 0; }
 /* ---------- 404 ---------- */
 .notfound { min-height: 60vh; display: grid; place-items: center; text-align: center; padding: 80px 24px; }
 .notfound img { width: 88px; margin: 0 auto 24px; border-radius: 22px; }
+.notfound img.notfound__citizen { width: auto; height: 170px; border-radius: 0; } /* Nova, one of the Zayvori Citizens (the social videos' cast) */
 .notfound h1 { font-size: 40px; }
 .notfound p { color: var(--muted); margin: 12px 0 28px; }
 
