@@ -27,7 +27,7 @@ import io, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLAY = 'https://play.google.com/store/apps/details?id=com.zayvori.workflow'
 SITE = 'https://zayvori.com'
-TODAY = '2026-11-22'
+TODAY = '2026-12-05'
 
 # code, folder, html lang, hreflang, og:locale, name in itself, menu code
 LANGS = [
@@ -343,7 +343,7 @@ def sitemap():
         alts = [(hr, url(kind, f)) for (_, f, _, hr, _, _, _) in LANGS] + [('x-default', url(kind, ''))]
         for (_, f, *_rest) in LANGS:
             out += entry(url(kind, f), alts)
-    out += f'  <url><loc>{SITE}/privacy.html</loc><lastmod>2026-11-21</lastmod></url>\n'
+    out += f'  <url><loc>{SITE}/privacy.html</loc><lastmod>2026-12-05</lastmod></url>\n'
     out += f'  <url><loc>{SITE}/terms.html</loc><lastmod>2026-11-09</lastmod></url>\n'
     out += f'  <url><loc>{SITE}/press.html</loc><lastmod>2026-11-26</lastmod></url>\n</urlset>\n'
     io.open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write(out)
