@@ -167,8 +167,9 @@ def indent(s, n):
 def header(kind, code, folder, short):
     c = C[code]
     home = url('home', folder)
+    current = ' aria-current="true"'  # kept out of the f-string: Python before 3.12 allows no backslash there
     menu = '\n'.join(
-        f'          <li><a href="{url(kind, f)}" lang="{hl}" hreflang="{hr}"{" aria-current=\"true\"" if k == code else ""}>{name}</a></li>'
+        f'          <li><a href="{url(kind, f)}" lang="{hl}" hreflang="{hr}"{current if k == code else ""}>{name}</a></li>'
         for (k, f, hl, hr, _, name, _) in LANGS)
     extra = (f'''        <a href="{home}#describe">{c['describe']}</a>
         <a href="{home}#premium">{c['premium']}</a>
