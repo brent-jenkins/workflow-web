@@ -19,7 +19,7 @@
   // Apple's provider token (App Store Connect → App Analytics → Acquisition →
   // Campaigns → "Generate a campaign link", the pt= value). Public, not a
   // secret. Empty: App Store links get no campaign.
-  var APPLE_PT = '';
+  var APPLE_PT = '129934106';
   var APP_STORE = 'https://apps.apple.com/app/zayvori-next-step-to-do-list/id6843317455';
   var ua = navigator.userAgent || '';
   var appleTouch = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
