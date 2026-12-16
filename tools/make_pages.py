@@ -26,8 +26,10 @@ import io, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLAY = 'https://play.google.com/store/apps/details?id=com.zayvori.workflow'
+# No country in the path, so Apple opens each visitor's own storefront.
+APPSTORE = 'https://apps.apple.com/app/zayvori-next-step-to-do-list/id6843317455'
 SITE = 'https://zayvori.com'
-TODAY = '2026-12-05'
+TODAY = '2026-12-16'
 
 # code, folder, html lang, hreflang, og:locale, name in itself, menu code
 LANGS = [
@@ -48,8 +50,8 @@ C = {
         why='Why Zayvori', templates='Templates', describe='Describe it', premium='Premium', help='Help', download='Download',
         privacy='Privacy policy', terms='Terms of use', press='Press', home='Zayvori — home', menu='Open menu', language='Language',
         home_title='Zayvori — big jobs, one next step at a time',
-        home_desc='Moving, remodeling, planning an event: Zayvori knows which tasks wait for others, so you see what you can do today. No account, works offline, and your plans stay on your phone. Plan with AI in Zayvori Premium. Free on Google Play.',
-        og_desc='A to-do app that knows which tasks wait on which, so you only see what you can do today. Free on Google Play.',
+        home_desc='Moving, remodeling, planning an event: Zayvori knows which tasks wait for others, so you see what you can do today. No account, works offline, and your plans stay on your phone. Plan with AI in Zayvori Premium. Free on the App Store and Google Play.',
+        og_desc='A to-do app that knows which tasks wait on which, so you only see what you can do today. Free on the App Store and Google Play.',
         ld_desc='A to-do app for big jobs: tasks that wait for others, run side by side or offer alternatives, so you only see the next steps you can do today. No account, works offline, and your plans stay on your phone.',
         help_title='Help and guide — Zayvori', help_desc='How Zayvori works: plans, Today, the map, due dates and reminders, templates, repeating plans, the widget and backups.',
         help_eyebrow='Help', help_h1='How Zayvori works', help_sub='A short guide to the parts worth knowing about.'),
@@ -57,8 +59,8 @@ C = {
         why='Por qué Zayvori', templates='Plantillas', describe='Descríbelo', premium='Premium', help='Ayuda', download='Descargar',
         privacy='Privacidad (en inglés)', terms='Términos (en inglés)', press='Prensa (en inglés)', home='Zayvori — inicio', menu='Abrir menú', language='Idioma',
         home_title='Zayvori — grandes proyectos, un paso a la vez',
-        home_desc='Una mudanza, una remodelación, organizar un evento: Zayvori sabe qué tareas esperan a otras, así que ves lo que puedes hacer hoy. Sin cuenta, funciona sin conexión y tus planes se quedan en tu teléfono. Planifica con IA en Zayvori Premium. Gratis en Google Play.',
-        og_desc='Una app de tareas que sabe qué espera a qué, así que solo ves lo que puedes hacer hoy. Gratis en Google Play.',
+        home_desc='Una mudanza, una remodelación, organizar un evento: Zayvori sabe qué tareas esperan a otras, así que ves lo que puedes hacer hoy. Sin cuenta, funciona sin conexión y tus planes se quedan en tu teléfono. Planifica con IA en Zayvori Premium. Gratis en el App Store y Google Play.',
+        og_desc='Una app de tareas que sabe qué espera a qué, así que solo ves lo que puedes hacer hoy. Gratis en el App Store y Google Play.',
         ld_desc='Una app de tareas para grandes proyectos: tareas que esperan a otras, van en paralelo u ofrecen alternativas, así que solo ves los próximos pasos que puedes hacer hoy. Sin cuenta, funciona sin conexión y tus planes se quedan en tu teléfono.',
         help_title='Ayuda y guía — Zayvori', help_desc='Cómo funciona Zayvori: planes, Hoy, el mapa, fechas límite y recordatorios, plantillas, planes que se repiten, el widget y las copias de seguridad.',
         help_eyebrow='Ayuda', help_h1='Cómo funciona Zayvori', help_sub='Una guía breve de lo que vale la pena saber.'),
@@ -66,8 +68,8 @@ C = {
         why='Por que o Zayvori', templates='Modelos', describe='Descreva', premium='Premium', help='Ajuda', download='Baixar',
         privacy='Privacidade (em inglês)', terms='Termos (em inglês)', press='Imprensa (em inglês)', home='Zayvori — início', menu='Abrir menu', language='Idioma',
         home_title='Zayvori — grandes projetos, um passo de cada vez',
-        home_desc='Mudança, reforma, um evento: o Zayvori sabe quais tarefas esperam por outras, então você vê o que dá para fazer hoje. Sem conta, funciona off-line e seus planos ficam no seu celular. Planeje com IA no Zayvori Premium. Grátis no Google Play.',
-        og_desc='Um app de tarefas que sabe o que espera pelo quê, então você só vê o que dá para fazer hoje. Grátis no Google Play.',
+        home_desc='Mudança, reforma, um evento: o Zayvori sabe quais tarefas esperam por outras, então você vê o que dá para fazer hoje. Sem conta, funciona off-line e seus planos ficam no seu celular. Planeje com IA no Zayvori Premium. Grátis na App Store e no Google Play.',
+        og_desc='Um app de tarefas que sabe o que espera pelo quê, então você só vê o que dá para fazer hoje. Grátis na App Store e no Google Play.',
         ld_desc='Um app de tarefas para grandes projetos: tarefas que esperam por outras, andam lado a lado ou oferecem alternativas, então você só vê os próximos passos que dá para fazer hoje. Sem conta, funciona off-line e seus planos ficam no seu celular.',
         help_title='Ajuda e guia — Zayvori', help_desc='Como o Zayvori funciona: planos, Hoje, o mapa, prazos e lembretes, modelos, planos que se repetem, o widget e os backups.',
         help_eyebrow='Ajuda', help_h1='Como o Zayvori funciona', help_sub='Um guia rápido do que vale a pena saber.'),
@@ -75,8 +77,8 @@ C = {
         why='Pourquoi Zayvori', templates='Modèles', describe='Décrivez-le', premium='Premium', help='Aide', download='Télécharger',
         privacy='Confidentialité (en anglais)', terms='Conditions (en anglais)', press='Presse (en anglais)', home='Zayvori — accueil', menu='Ouvrir le menu', language='Langue',
         home_title='Zayvori — les grands projets, une étape à la fois',
-        home_desc='Un déménagement, une rénovation, un événement : Zayvori sait quelles tâches en attendent d’autres, et vous montre ce que vous pouvez faire aujourd’hui. Sans compte, hors ligne, et vos plans restent sur votre téléphone. Planifiez avec l’IA dans Zayvori Premium. Gratuit sur Google Play.',
-        og_desc='Une app de tâches qui sait ce qui attend quoi, pour ne vous montrer que ce que vous pouvez faire aujourd’hui. Gratuit sur Google Play.',
+        home_desc='Un déménagement, une rénovation, un événement : Zayvori sait quelles tâches en attendent d’autres, et vous montre ce que vous pouvez faire aujourd’hui. Sans compte, hors ligne, et vos plans restent sur votre téléphone. Planifiez avec l’IA dans Zayvori Premium. Gratuit sur l’App Store et Google Play.',
+        og_desc='Une app de tâches qui sait ce qui attend quoi, pour ne vous montrer que ce que vous pouvez faire aujourd’hui. Gratuit sur l’App Store et Google Play.',
         ld_desc='Une app de tâches pour les grands projets : des tâches qui en attendent d’autres, avancent en parallèle ou offrent des alternatives, pour ne voir que vos prochaines étapes. Sans compte, hors ligne, et vos plans restent sur votre téléphone.',
         help_title='Aide et guide — Zayvori', help_desc='Comment fonctionne Zayvori : plans, Aujourd’hui, la carte, échéances et rappels, modèles, plans répétés, le widget et les sauvegardes.',
         help_eyebrow='Aide', help_h1='Comment fonctionne Zayvori', help_sub='Un petit guide de ce qui vaut la peine d’être connu.'),
@@ -84,8 +86,8 @@ C = {
         why='Warum Zayvori', templates='Vorlagen', describe='Beschreib es', premium='Premium', help='Hilfe', download='Herunterladen',
         privacy='Datenschutz (Englisch)', terms='Nutzungsbedingungen (Englisch)', press='Presse (Englisch)', home='Zayvori — Startseite', menu='Menü öffnen', language='Sprache',
         home_title='Zayvori — große Vorhaben, ein Schritt nach dem anderen',
-        home_desc='Umzug, Renovierung, eine Feier: Zayvori weiß, welche Aufgaben auf andere warten, und zeigt dir, was du heute tun kannst. Kein Konto, funktioniert offline, und deine Pläne bleiben auf deinem Handy. Planen mit KI in Zayvori Premium. Kostenlos bei Google Play.',
-        og_desc='Eine To-do-App, die weiß, was worauf wartet, und dir nur zeigt, was du heute tun kannst. Kostenlos bei Google Play.',
+        home_desc='Umzug, Renovierung, eine Feier: Zayvori weiß, welche Aufgaben auf andere warten, und zeigt dir, was du heute tun kannst. Kein Konto, funktioniert offline, und deine Pläne bleiben auf deinem Handy. Planen mit KI in Zayvori Premium. Kostenlos im App Store und bei Google Play.',
+        og_desc='Eine To-do-App, die weiß, was worauf wartet, und dir nur zeigt, was du heute tun kannst. Kostenlos im App Store und bei Google Play.',
         ld_desc='Eine To-do-App für große Vorhaben: Aufgaben, die auf andere warten, parallel laufen oder Alternativen bieten, sodass du nur deine nächsten Schritte siehst. Kein Konto, funktioniert offline, und deine Pläne bleiben auf deinem Handy.',
         help_title='Hilfe und Anleitung — Zayvori', help_desc='So funktioniert Zayvori: Pläne, Heute, die Karte, Fälligkeiten und Erinnerungen, Vorlagen, wiederkehrende Pläne, das Widget und Sicherungen.',
         help_eyebrow='Hilfe', help_h1='So funktioniert Zayvori', help_sub='Eine kurze Anleitung zu allem, was wissenswert ist.'),
@@ -93,8 +95,8 @@ C = {
         why='Perché Zayvori', templates='Modelli', describe='Descrivilo', premium='Premium', help='Aiuto', download='Scarica',
         privacy='Privacy (in inglese)', terms='Condizioni (in inglese)', press='Stampa (in inglese)', home='Zayvori — home', menu='Apri il menu', language='Lingua',
         home_title='Zayvori — grandi lavori, un passo alla volta',
-        home_desc='Un trasloco, una ristrutturazione, un evento: Zayvori sa quali attività aspettano altre, così vedi cosa puoi fare oggi. Senza account, funziona offline e i tuoi piani restano sul telefono. Pianifica con l’IA in Zayvori Premium. Gratis su Google Play.',
-        og_desc='Un’app di attività che sa cosa aspetta cosa, così vedi solo ciò che puoi fare oggi. Gratis su Google Play.',
+        home_desc='Un trasloco, una ristrutturazione, un evento: Zayvori sa quali attività aspettano altre, così vedi cosa puoi fare oggi. Senza account, funziona offline e i tuoi piani restano sul telefono. Pianifica con l’IA in Zayvori Premium. Gratis su App Store e Google Play.',
+        og_desc='Un’app di attività che sa cosa aspetta cosa, così vedi solo ciò che puoi fare oggi. Gratis su App Store e Google Play.',
         ld_desc='Un’app di attività per i grandi lavori: attività che aspettano altre, procedono in parallelo o offrono alternative, così vedi solo i prossimi passi che puoi fare oggi. Senza account, funziona offline e i tuoi piani restano sul telefono.',
         help_title='Aiuto e guida — Zayvori', help_desc='Come funziona Zayvori: piani, Oggi, la mappa, scadenze e promemoria, modelli, piani che si ripetono, il widget e i backup.',
         help_eyebrow='Aiuto', help_h1='Come funziona Zayvori', help_sub='Una breve guida a ciò che vale la pena sapere.'),
@@ -102,8 +104,8 @@ C = {
         why='Kenapa Zayvori', templates='Template', describe='Jelaskan', premium='Premium', help='Bantuan', download='Unduh',
         privacy='Privasi (bahasa Inggris)', terms='Ketentuan (bahasa Inggris)', press='Pers (bahasa Inggris)', home='Zayvori — beranda', menu='Buka menu', language='Bahasa',
         home_title='Zayvori — pekerjaan besar, satu langkah demi satu langkah',
-        home_desc='Pindahan, renovasi, merencanakan acara: Zayvori tahu tugas mana yang menunggu tugas lain, jadi Anda melihat apa yang bisa dikerjakan hari ini. Tanpa akun, bisa offline, dan rencana Anda tetap di ponsel. Rencanakan dengan AI di Zayvori Premium. Gratis di Google Play.',
-        og_desc='Aplikasi tugas yang tahu apa menunggu apa, jadi Anda hanya melihat yang bisa dikerjakan hari ini. Gratis di Google Play.',
+        home_desc='Pindahan, renovasi, merencanakan acara: Zayvori tahu tugas mana yang menunggu tugas lain, jadi Anda melihat apa yang bisa dikerjakan hari ini. Tanpa akun, bisa offline, dan rencana Anda tetap di ponsel. Rencanakan dengan AI di Zayvori Premium. Gratis di App Store dan Google Play.',
+        og_desc='Aplikasi tugas yang tahu apa menunggu apa, jadi Anda hanya melihat yang bisa dikerjakan hari ini. Gratis di App Store dan Google Play.',
         ld_desc='Aplikasi tugas untuk pekerjaan besar: tugas yang menunggu tugas lain, berjalan berdampingan, atau menawarkan alternatif, jadi Anda hanya melihat langkah berikutnya. Tanpa akun, bisa offline, dan rencana Anda tetap di ponsel.',
         help_title='Bantuan dan panduan — Zayvori', help_desc='Cara kerja Zayvori: rencana, Hari ini, peta, jatuh tempo dan pengingat, template, rencana berulang, widget, dan cadangan.',
         help_eyebrow='Bantuan', help_h1='Cara kerja Zayvori', help_sub='Panduan singkat tentang hal-hal yang perlu diketahui.'),
@@ -111,8 +113,8 @@ C = {
         why='Zayvori の特長', templates='テンプレート', describe='ことばで作成', premium='Premium', help='ヘルプ', download='ダウンロード',
         privacy='プライバシーポリシー（英語）', terms='利用規約（英語）', press='プレス向け資料（英語）', home='Zayvori — ホーム', menu='メニューを開く', language='言語',
         home_title='Zayvori — 大きな用事も、次の一歩から',
-        home_desc='引っ越し、リフォーム、イベントの準備。Zayvori はどのタスクがほかのタスクを待つかを把握し、今日できることだけを表示します。アカウント不要、オフラインで使え、プランは端末の中に。Zayvori Premium ならAIで計画。Google Play で無料。',
-        og_desc='どのタスクが何を待っているかを把握し、今日できることだけを見せるToDoアプリ。Google Play で無料。',
+        home_desc='引っ越し、リフォーム、イベントの準備。Zayvori はどのタスクがほかのタスクを待つかを把握し、今日できることだけを表示します。アカウント不要、オフラインで使え、プランは端末の中に。Zayvori Premium ならAIで計画。App Store と Google Play で無料。',
+        og_desc='どのタスクが何を待っているかを把握し、今日できることだけを見せるToDoアプリ。App Store と Google Play で無料。',
         ld_desc='大きな用事のためのToDoアプリ。ほかを待つタスク、並行するタスク、選べる代替案を扱い、今日できる次のステップだけを表示します。アカウント不要、オフラインで使え、プランは端末の中に保存されます。',
         help_title='ヘルプとガイド — Zayvori', help_desc='Zayvori の使い方：プラン、今日、マップ、期限とリマインダー、テンプレート、繰り返すプラン、ウィジェット、バックアップ。',
         help_eyebrow='ヘルプ', help_h1='Zayvori の使い方', help_sub='知っておきたいポイントの簡単なガイドです。'),
@@ -120,8 +122,8 @@ C = {
         why='왜 Zayvori인가요', templates='템플릿', describe='말로 만들기', premium='Premium', help='도움말', download='다운로드',
         privacy='개인정보처리방침(영어)', terms='이용약관(영어)', press='보도 자료(영어)', home='Zayvori — 홈', menu='메뉴 열기', language='언어',
         home_title='Zayvori — 큰 일도 다음 한 걸음부터',
-        home_desc='이사, 리모델링, 행사 준비. Zayvori는 어떤 작업이 다른 작업을 기다리는지 알아서, 오늘 할 수 있는 일만 보여 줘요. 계정 필요 없음, 오프라인 사용, 플랜은 휴대전화 안에만. Zayvori Premium으로 AI와 계획하세요. Google Play에서 무료.',
-        og_desc='무엇이 무엇을 기다리는지 알아서 오늘 할 수 있는 일만 보여 주는 할 일 앱. Google Play에서 무료.',
+        home_desc='이사, 리모델링, 행사 준비. Zayvori는 어떤 작업이 다른 작업을 기다리는지 알아서, 오늘 할 수 있는 일만 보여 줘요. 계정 필요 없음, 오프라인 사용, 플랜은 휴대전화 안에만. Zayvori Premium으로 AI와 계획하세요. App Store와 Google Play에서 무료.',
+        og_desc='무엇이 무엇을 기다리는지 알아서 오늘 할 수 있는 일만 보여 주는 할 일 앱. App Store와 Google Play에서 무료.',
         ld_desc='큰 일을 위한 할 일 앱: 다른 작업을 기다리는 작업, 나란히 진행되는 작업, 고를 수 있는 대안을 다루고, 오늘 할 수 있는 다음 단계만 보여 줘요. 계정 필요 없음, 오프라인 사용, 플랜은 휴대전화 안에만 저장돼요.',
         help_title='도움말과 안내 — Zayvori', help_desc='Zayvori 사용법: 플랜, 오늘, 지도, 마감일과 알림, 템플릿, 반복하는 플랜, 위젯, 백업.',
         help_eyebrow='도움말', help_h1='Zayvori 사용법', help_sub='알아 두면 좋은 내용을 짧게 정리했어요.'),
@@ -129,8 +131,8 @@ C = {
         why='為什麼選 Zayvori', templates='範本', describe='描述建立', premium='Premium', help='說明', download='下載',
         privacy='隱私權政策（英文）', terms='使用條款（英文）', press='媒體資料（英文）', home='Zayvori — 首頁', menu='開啟選單', language='語言',
         home_title='Zayvori — 大事情，從下一步開始',
-        home_desc='搬家、裝修、籌辦活動：Zayvori 知道哪些任務要等其他任務，讓你只看到今天能做的事。不需帳號、離線可用，計畫只存在你的手機。Zayvori Premium 還能用 AI 規劃。在 Google Play 免費下載。',
-        og_desc='一款知道哪些事要等哪些事的待辦 App，只顯示你今天能做的。在 Google Play 免費下載。',
+        home_desc='搬家、裝修、籌辦活動：Zayvori 知道哪些任務要等其他任務，讓你只看到今天能做的事。不需帳號、離線可用，計畫只存在你的手機。Zayvori Premium 還能用 AI 規劃。在 App Store 和 Google Play 免費下載。',
+        og_desc='一款知道哪些事要等哪些事的待辦 App，只顯示你今天能做的。在 App Store 和 Google Play 免費下載。',
         ld_desc='適合大事情的待辦 App：任務可以等待其他任務、並行進行或提供替代方案，讓你只看到今天能做的下一步。不需帳號、離線可用，計畫只存在你的手機。',
         help_title='說明與指南 — Zayvori', help_desc='Zayvori 的使用方式：計畫、今天、地圖、期限和提醒、範本、重複的計畫、小工具和備份。',
         help_eyebrow='說明', help_h1='Zayvori 如何運作', help_sub='值得知道的重點，簡短說明。'),
@@ -149,6 +151,49 @@ REDIRECT = ('  <script>/* Visitors from outside the site whose browser prefers a
             "if(l==='zh')l=/hant|-tw|-hk|-mo/.test(t)?'zh-hant':'';"
             f"if({OTHERS!r}.indexOf(l)<0)return;"
             "location.replace('/'+l+(location.pathname==='/index.html'?'/':location.pathname)+location.search+location.hash);}catch(e){}})();</script>\n")
+
+# The two store badges (hero and download card): home-src fragments hold <!--STORE-BADGES-->.
+# Drawn in CSS and inline SVG, so the page makes no third-party requests.
+# code: (Apple small line, Apple aria label, Play small line, Play aria label)
+BADGE = {
+    'en': ('Download on the', 'Download Zayvori on the App Store', 'Get it on', 'Get Zayvori on Google Play'),
+    'es': ('Descárgalo en el', 'Descarga Zayvori en el App Store', 'Disponible en', 'Descarga Zayvori en Google Play'),
+    'pt': ('Baixar na', 'Baixe o Zayvori na App Store', 'Disponível no', 'Baixe o Zayvori no Google Play'),
+    'fr': ('Télécharger dans l’', 'Télécharger Zayvori dans l’App Store', 'Disponible sur', 'Télécharger Zayvori sur Google Play'),
+    'de': ('Laden im', 'Zayvori im App Store laden', 'Jetzt bei', 'Zayvori bei Google Play holen'),
+    'it': ('Scarica su', 'Scarica Zayvori da App Store', 'Disponibile su', 'Scarica Zayvori da Google Play'),
+    'id': ('Download di', 'Unduh Zayvori di App Store', 'Dapatkan di', 'Dapatkan Zayvori di Google Play'),
+    'ja': ('ダウンロード', 'App Store で Zayvori を入手', '今すぐ入手', 'Google Play で Zayvori を入手'),
+    'ko': ('다운로드하기', 'App Store에서 Zayvori 받기', '다운로드하기', 'Google Play에서 Zayvori 받기'),
+    'zh-hant': ('立即下載', '在 App Store 下載 Zayvori', '立即下載', '在 Google Play 下載 Zayvori'),
+}
+APPLE_SVG = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.15 6.9c-.95 0-2.42-1.08-3.96-1.04-2.04.03-3.91 1.18-4.96 3.01-2.12 3.68-.55 9.1 1.52 12.09 1.01 1.45 2.2 3.09 3.79 3.04 1.52-.07 2.09-.99 3.94-.99 1.83 0 2.35.99 3.96.95 1.64-.03 2.68-1.48 3.68-2.95 1.16-1.69 1.64-3.33 1.66-3.42-.04-.01-3.18-1.22-3.22-4.86-.03-3.04 2.48-4.49 2.6-4.56-1.43-2.09-3.62-2.32-4.39-2.38-2-.16-3.68 1.09-4.62 1.09zm3.38-3.07c.84-1.01 1.4-2.43 1.25-3.83-1.21.05-2.66.81-3.53 1.82-.78.9-1.45 2.34-1.27 3.71 1.34.1 2.71-.69 3.55-1.7"/></svg>')
+PLAY_SVG = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.18 23.76c.33.19.71.24 1.08.14l12.64-9.73-2.79-2.79L3.18 23.76zM.49 1.17C.18 1.52 0 2.04 0 2.7v18.6c0 .66.18 1.18.49 1.52l.08.08L11 12.49v-.24L.57 1.09l-.08.08zM21.46 10.35l-2.9-1.67-3.12 3.12 3.12 3.13 2.92-1.68c.83-.48.83-1.25-.02-1.9zM4.26.09L16.9 9.83l-2.79 2.79L3.18.24C3.51.06 3.93.1 4.26.09z"/></svg>')
+
+
+def badges(code):
+    a_small, a_label, p_small, p_label = BADGE[code]
+    return f'''<div class="stores">
+  <a href="{APPSTORE}" class="store-badge" target="_blank" rel="noopener" aria-label="{a_label}">
+    {APPLE_SVG}
+    <span><small>{a_small}</small><strong>App Store</strong></span>
+  </a>
+  <a href="{PLAY}" class="store-badge" target="_blank" rel="noopener" aria-label="{p_label}">
+    {PLAY_SVG}
+    <span><small>{p_small}</small><strong>Google Play</strong></span>
+  </a>
+</div>'''
+
+
+def with_badges(html, code):
+    out = []
+    for line in html.split('\n'):
+        if line.strip() == '<!--STORE-BADGES-->':
+            pad = line[:len(line) - len(line.lstrip())]
+            out.append(indent(badges(code), len(pad)))
+        else:
+            out.append(line)
+    return '\n'.join(out)
 
 
 def url(kind, folder):
@@ -276,9 +321,9 @@ def head(kind, code, folder, html_lang, og_locale):
     "installUrl": "{PLAY}",
     "downloadUrl": "{PLAY}",
     "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "Android",
+    "operatingSystem": "iOS, Android",
     "offers": {{ "@type": "Offer", "price": "0", "priceCurrency": "USD" }},
-    "sameAs": ["{PLAY}", "https://x.com/zayvoriapp", "https://www.tiktok.com/@zayvori_app", "https://www.instagram.com/zayvoriapp/", "https://www.pinterest.com/zayvoriapp/", "https://www.youtube.com/@zayvoriapp"],
+    "sameAs": ["{APPSTORE}", "{PLAY}", "https://x.com/zayvoriapp", "https://www.tiktok.com/@zayvori_app", "https://www.instagram.com/zayvoriapp/", "https://www.pinterest.com/zayvoriapp/", "https://www.youtube.com/@zayvoriapp"],
     "screenshot": "{SITE}/assets/og-image.png",
     "image": "{SITE}/assets/favicon.svg"
   }}
@@ -310,7 +355,7 @@ def page(kind, code, folder, html_lang, og_locale, short):
     c = C[code]
     top = head(kind, code, folder, html_lang, og_locale) + '\n' + header(kind, code, folder, short) + '\n\n'
     if kind == 'home':
-        main = f'  <main>\n{indent(read("home", code), 4)}\n  </main>\n\n'
+        main = f'  <main>\n{indent(with_badges(read("home", code), code), 4)}\n  </main>\n\n'
     else:
         main = f'''  <main>
     <section class="legal-hero doodles">
@@ -343,9 +388,9 @@ def sitemap():
         alts = [(hr, url(kind, f)) for (_, f, _, hr, _, _, _) in LANGS] + [('x-default', url(kind, ''))]
         for (_, f, *_rest) in LANGS:
             out += entry(url(kind, f), alts)
-    out += f'  <url><loc>{SITE}/privacy.html</loc><lastmod>2026-12-05</lastmod></url>\n'
-    out += f'  <url><loc>{SITE}/terms.html</loc><lastmod>2026-11-09</lastmod></url>\n'
-    out += f'  <url><loc>{SITE}/press.html</loc><lastmod>2026-11-26</lastmod></url>\n</urlset>\n'
+    out += f'  <url><loc>{SITE}/privacy.html</loc><lastmod>2026-12-16</lastmod></url>\n'
+    out += f'  <url><loc>{SITE}/terms.html</loc><lastmod>2026-12-16</lastmod></url>\n'
+    out += f'  <url><loc>{SITE}/press.html</loc><lastmod>2026-12-16</lastmod></url>\n</urlset>\n'
     io.open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write(out)
 
 
