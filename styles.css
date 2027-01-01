@@ -386,30 +386,56 @@ body:has(> .consent:not([hidden])) { padding-bottom: 110px; } /* so it never hid
 @media (max-width: 480px) { .stores { gap: 11px; } .store-badge img { height: 44px; } }
 @media (max-width: 340px) { .store-badge img { height: 40px; } } /* Apple's minimum */
 
-/* ---------- /ai-goal-planner/: the home page's pieces, rearranged ---------- */
+/* ---------- /ai-goal-planner/: the home page's pieces, rearranged ----------
+   One rhythm (.gp) and one pair of columns for every section, with the words
+   beside the screenshot they describe. */
+.hero.hero--page { padding: 48px 0 64px; }
 .hero.hero--page h1 { font-size: clamp(34px, 4.6vw, 54px); }
-.path { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin: 0; padding: 0; counter-reset: path; }
-.path li { counter-increment: path; position: relative; border-top: 2px solid var(--violet); padding-top: 16px; }
-.path li:not(:last-child)::after { content: '→'; content: '→' / ''; position: absolute; right: -25px; top: -15px; color: var(--violet); font-weight: 700; }
-.path a { display: block; font-family: var(--display); font-weight: 700; font-size: 19px; color: var(--ink); text-decoration: none; }
-.path a:hover { color: var(--violet); }
-.path a::before { content: counter(path) '. '; color: var(--violet); }
-@media (max-width: 760px) {
-  .path { grid-template-columns: 1fr; gap: 30px; }
-  .path li { padding-top: 12px; }
-  .path li:not(:last-child)::after { content: '↓'; content: '↓' / ''; right: auto; left: 0; top: auto; bottom: -27px; }
-}
-.describe--flip .describe__copy { order: 2; }
-.describe .phone--goal img { aspect-ratio: 640 / 905; } /* ends above the phone's keyboard */
-.journey--two { grid-template-columns: repeat(2, minmax(0, 360px)); justify-content: center; gap: 72px; }
-.shot { margin: 0; }
-.describe .shot .phone--small { margin: 0 auto; }
-.describe--big .describe__shots .phone--small { width: 300px; }
-.shot figcaption { color: var(--muted); font-size: 14px; margin: 14px auto 0; max-width: 250px; text-align: center; }
+.gp { padding: 56px 0; }
+.gp .section__head { margin-bottom: 28px; }
+.gp h2 { font-size: clamp(30px, 4vw, 42px); margin-top: 0; text-wrap: balance; }
+.gp-lead, .gp .describe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+.gp-lead p { color: var(--muted); font-size: 18px; }
+.gp .describe { align-items: center; }
+.gp .describe--flip .describe__copy { order: 2; }
+.gp .phone { width: 340px; margin: 0 auto; }
+.gp .phone--goal img { aspect-ratio: 640 / 905; } /* ends above the phone's keyboard */
+.gp .phone--map { width: 420px; padding-top: 0; border-radius: 0 0 50px 50px; box-shadow: none; } /* the lower part of the screen, so the steps can be read */
+.gp .phone--map img { border-radius: 0 0 50px 50px; display: block; }
+.gp-compare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; align-items: center; }
+.gp-compare__shots { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+.gp-compare .phone { width: 100%; max-width: 340px; }
+.gp-compare .phone--cut img { aspect-ratio: 640 / 1036; } /* all three steps that opened up */
+.gp-compare figcaption, .gp .shot figcaption { border-top: 1px solid var(--border); padding-top: 16px; }
+.gp-compare h3 { font-size: 20px; }
+.gp-compare figcaption p { color: var(--muted); margin-top: 6px; font-size: 16px; }
+.shot { margin: 0; width: 100%; max-width: 420px; }
+.describe .shot figcaption { color: var(--muted); font-size: 15px; text-align: center; text-wrap: balance; }
 .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .tiers strong { color: var(--ink); }
-@media (max-width: 900px) { .describe--flip .describe__copy { order: 0; } .tiers { grid-template-columns: 1fr; } }
-@media (max-width: 760px) { .journey--two { grid-template-columns: 1fr; gap: 44px; } }
+@media (max-width: 900px) {
+  .hero.hero--page { padding: 32px 0 40px; }
+  .hero--page .hero__visual { padding-bottom: 0; }
+  .gp { padding: 40px 0; }
+  .gp .describe { text-align: left; }
+  .gp-lead, .gp .describe { gap: 40px; }
+  .gp h2 { font-size: 30px; }
+  .gp-compare { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .tiers { grid-template-columns: 1fr; }
+}
+@media (min-width: 681px) and (max-width: 900px) { /* a tablet has room for the home page's two columns */
+  .hero--page .hero__inner { grid-template-columns: 1.1fr .9fr; gap: 40px; text-align: left; }
+  .hero--page .hero__cta, .hero--page .hero__note, .hero--page .hero__cta .stores { justify-content: flex-start; }
+}
+@media (max-width: 680px) {
+  .hero.hero--page { padding-top: 72px; } /* as on the home page: room for the cookie banner above the headline */
+  .gp { padding: 32px 0; }
+  .gp-lead, .gp .describe { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .gp .describe, .gp-compare { gap: 28px; }
+  .gp .describe--flip .describe__copy { order: 0; }
+  .gp .phone, .gp-compare .phone { width: 100%; max-width: 340px; }
+  .gp-compare__shots { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+}
 
 /* ---------- Footer ---------- */
 .footer { padding: 48px 0 40px; color: var(--muted); font-size: 15px; }
