@@ -428,6 +428,10 @@ def footer(kind, code, folder):
     c = C[code]
     home = url('home', folder)
     current = ' aria-current="page"' if kind == 'help' else ''
+    here = ' aria-current="page"' if kind == 'ai-goal-planner' else ''
+    planner = f'          <a href="/ai-goal-planner/"{here}>AI goal planner</a>\n' if code == 'en' else ''
+    here = ' aria-current="page"' if kind == 'faq' else ''
+    faq = f'          <a href="/faq/"{here}>FAQ</a>\n' if code == 'en' else ''
     return f'''  <footer class="footer">
     <div class="container">
       <div class="footer__inner">
@@ -438,8 +442,8 @@ def footer(kind, code, folder):
         <nav class="footer__links" aria-label="Footer">
           <a href="{home}#why">{c['why']}</a>
           <a href="{home}#templates">{c['templates']}</a>
-          <a href="{url('help', folder)}"{current}>{c['help']}</a>
-          <a href="/press.html">{c['press']}</a>
+{planner}          <a href="{url('help', folder)}"{current}>{c['help']}</a>
+{faq}          <a href="/press.html">{c['press']}</a>
         </nav>
       </div>
       <div class="footer__bottom">
