@@ -1,4 +1,4 @@
-"""Builds the home page and the help page in every language, and the sitemap.
+"""Builds the home, AI goal planner, FAQ, help and cookie pages in every language, and the sitemap.
 
 Run from the repo root:  python tools/make_pages.py
 
@@ -22,14 +22,13 @@ Run from the repo root:  python tools/make_pages.py
   ?from=, the host of the site or search engine that sent the visitor.
   ?lang=en stops it. It reads the browser's language and the referrer and
   stores nothing. Search engines crawl in English and aren't redirected.
-- ONE_LANGUAGE pages are in English only (ai-goal-planner-src/en.html makes
-  /ai-goal-planner/, faq-src/en.html makes /faq/). They have no hreflang alternates and no language redirect,
-  since there is no other version to send anyone to; their globe menu leads to
-  each language's home page.
+- ai-goal-planner-src/<lang>.html and faq-src/<lang>.html are whole <main>s too,
+  served at /ai-goal-planner/ and /faq/ (/<lang>/ai-goal-planner/, /<lang>/faq/);
+  their titles and descriptions are in PAGES below.
 - One Spanish (Latin America's) and one Portuguese (Brazil's), for every
   country, as in the app. hreflang "es" and "pt" so every search finds them.
 """
-import io, os, re, sys
+import html as htmllib, io, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLAY = 'https://play.google.com/store/apps/details?id=com.zayvori.workflow'
@@ -37,19 +36,9 @@ PLAY = 'https://play.google.com/store/apps/details?id=com.zayvori.workflow'
 APPSTORE = 'https://apps.apple.com/app/zayvori-next-step-to-do-list/id6843317455'
 SITE = 'https://zayvori.com'
 # When each kind of page last changed, for the sitemap
-UPDATED = {'home': '2027-01-01', 'help': '2026-12-16', 'cookies': '2027-01-01'}
-FILES = {'home': 'index.html', 'help': 'help.html', 'cookies': 'cookies.html'}
-# English only: each is <name>-src/en.html, served at /<name>/
-ONE_LANGUAGE = {
-    'ai-goal-planner': dict(
-        title='AI goal planner: turn a goal into a plan | Zayvori',
-        desc='Describe a goal and AI drafts the plan: the steps, what waits for what, and your next step today. Your first AI plan is free. iPhone and Android.',
-        updated='2027-01-01'),
-    'faq': dict(
-        title='Zayvori FAQ: AI, price, privacy and devices',
-        desc='Short answers about Zayvori: what’s free, what AI does and what it’s sent, which devices it runs on, and how to keep a copy of your plans.',
-        updated='2027-01-01'),
-}
+UPDATED = {'home': '2027-01-01', 'ai-goal-planner': '2027-01-01', 'faq': '2027-01-01', 'help': '2027-01-01', 'cookies': '2027-01-01'}
+FILES = {'home': 'index.html', 'ai-goal-planner': 'ai-goal-planner/index.html', 'faq': 'faq/index.html', 'help': 'help.html', 'cookies': 'cookies.html'}
+WHOLE = ('home', 'ai-goal-planner', 'faq')  # the source is the whole <main>, and the menu has every link
 HAND_MADE = ('privacy.html', 'terms.html', 'press.html')
 
 # code, folder, html lang, hreflang, og:locale, name in itself, menu code
@@ -68,7 +57,7 @@ LANGS = [
 
 C = {
     'en': dict(
-        why='Why Zayvori', templates='Templates', describe='Describe it', premium='Premium', help='Help', download='Download',
+        why='Why Zayvori', templates='Templates', describe='Describe it', premium='Premium', help='Help', faq='FAQ', planner='AI goal planner', download='Download',
         privacy='Privacy policy', terms='Terms of use', press='Press', home='Zayvori — home', menu='Open menu', language='Language',
         home_title='Zayvori goal planner: big goals start with a next step',
         home_desc='Turn a goal into a plan you can follow: the steps, what waits for what, and your next step today. Your first AI plan is free. iPhone and Android.',
@@ -77,7 +66,7 @@ C = {
         help_title='Help and guide — Zayvori', help_desc='How Zayvori works: plans, Today, the map, due dates and reminders, templates, repeating plans, the widget and backups.',
         help_eyebrow='Help', help_h1='How Zayvori works', help_sub='A short guide to the parts worth knowing about.'),
     'es': dict(
-        why='Por qué Zayvori', templates='Plantillas', describe='Descríbelo', premium='Premium', help='Ayuda', download='Descargar',
+        why='Por qué Zayvori', templates='Plantillas', describe='Descríbelo', premium='Premium', help='Ayuda', faq='Preguntas', planner='Planificador de metas con IA', download='Descargar',
         privacy='Privacidad (en inglés)', terms='Términos (en inglés)', press='Prensa (en inglés)', home='Zayvori — inicio', menu='Abrir menú', language='Idioma',
         home_title='Zayvori, planificador de metas: empieza con el próximo paso',
         home_desc='Convierte una meta en un plan que puedes seguir: los pasos, qué espera a qué y tu próximo paso hoy. Tu primer plan con IA es gratis. iPhone y Android.',
@@ -86,7 +75,7 @@ C = {
         help_title='Ayuda y guía — Zayvori', help_desc='Cómo funciona Zayvori: planes, Hoy, el mapa, fechas límite y recordatorios, plantillas, planes que se repiten, el widget y las copias de seguridad.',
         help_eyebrow='Ayuda', help_h1='Cómo funciona Zayvori', help_sub='Una guía breve de lo que vale la pena saber.'),
     'pt': dict(
-        why='Por que o Zayvori', templates='Modelos', describe='Descreva', premium='Premium', help='Ajuda', download='Baixar',
+        why='Por que o Zayvori', templates='Modelos', describe='Descreva', premium='Premium', help='Ajuda', faq='Perguntas', planner='Planejador de metas com IA', download='Baixar',
         privacy='Privacidade (em inglês)', terms='Termos (em inglês)', press='Imprensa (em inglês)', home='Zayvori — início', menu='Abrir menu', language='Idioma',
         home_title='Zayvori, planejador de metas: comece pelo próximo passo',
         home_desc='Transforme uma meta em um plano que dá para seguir: os passos, o que espera pelo quê e seu próximo passo hoje. Seu primeiro plano com IA é grátis. iPhone e Android.',
@@ -95,7 +84,7 @@ C = {
         help_title='Ajuda e guia — Zayvori', help_desc='Como o Zayvori funciona: planos, Hoje, o mapa, prazos e lembretes, modelos, planos que se repetem, o widget e os backups.',
         help_eyebrow='Ajuda', help_h1='Como o Zayvori funciona', help_sub='Um guia rápido do que vale a pena saber.'),
     'fr': dict(
-        why='Pourquoi Zayvori', templates='Modèles', describe='Décrivez-le', premium='Premium', help='Aide', download='Télécharger',
+        why='Pourquoi Zayvori', templates='Modèles', describe='Décrivez-le', premium='Premium', help='Aide', faq='FAQ', planner='Planificateur d’objectifs avec l’IA', download='Télécharger',
         privacy='Confidentialité (en anglais)', terms='Conditions (en anglais)', press='Presse (en anglais)', home='Zayvori — accueil', menu='Ouvrir le menu', language='Langue',
         home_title='Zayvori, planificateur d’objectifs : la prochaine étape d’abord',
         home_desc='Transformez un objectif en un plan à suivre : les étapes, ce qui attend quoi et votre prochaine étape du jour. Premier plan avec l’IA gratuit. iPhone et Android.',
@@ -104,7 +93,7 @@ C = {
         help_title='Aide et guide — Zayvori', help_desc='Comment fonctionne Zayvori : plans, Aujourd’hui, la carte, échéances et rappels, modèles, plans répétés, le widget et les sauvegardes.',
         help_eyebrow='Aide', help_h1='Comment fonctionne Zayvori', help_sub='Un petit guide de ce qui vaut la peine d’être connu.'),
     'de': dict(
-        why='Warum Zayvori', templates='Vorlagen', describe='Beschreib es', premium='Premium', help='Hilfe', download='Herunterladen',
+        why='Warum Zayvori', templates='Vorlagen', describe='Beschreib es', premium='Premium', help='Hilfe', faq='FAQ', planner='KI-Zielplaner', download='Herunterladen',
         privacy='Datenschutz (Englisch)', terms='Nutzungsbedingungen (Englisch)', press='Presse (Englisch)', home='Zayvori — Startseite', menu='Menü öffnen', language='Sprache',
         home_title='Zayvori Zielplaner: Große Ziele beginnen mit dem nächsten Schritt',
         home_desc='Mach aus einem Ziel einen Plan, dem du folgen kannst: die Schritte, was worauf wartet und dein nächster Schritt heute. Erster KI-Plan kostenlos. iPhone und Android.',
@@ -113,7 +102,7 @@ C = {
         help_title='Hilfe und Anleitung — Zayvori', help_desc='So funktioniert Zayvori: Pläne, Heute, die Karte, Fälligkeiten und Erinnerungen, Vorlagen, wiederkehrende Pläne, das Widget und Sicherungen.',
         help_eyebrow='Hilfe', help_h1='So funktioniert Zayvori', help_sub='Eine kurze Anleitung zu allem, was wissenswert ist.'),
     'it': dict(
-        why='Perché Zayvori', templates='Modelli', describe='Descrivilo', premium='Premium', help='Aiuto', download='Scarica',
+        why='Perché Zayvori', templates='Modelli', describe='Descrivilo', premium='Premium', help='Aiuto', faq='Domande', planner='Pianificatore di obiettivi con l’IA', download='Scarica',
         privacy='Privacy (in inglese)', terms='Condizioni (in inglese)', press='Stampa (in inglese)', home='Zayvori — home', menu='Apri il menu', language='Lingua',
         home_title='Zayvori, app per obiettivi: inizia dal prossimo passo',
         home_desc='Trasforma un obiettivo in un piano da seguire: i passi, cosa aspetta cosa e il tuo prossimo passo oggi. Il primo piano con l’IA è gratis. iPhone e Android.',
@@ -122,7 +111,7 @@ C = {
         help_title='Aiuto e guida — Zayvori', help_desc='Come funziona Zayvori: piani, Oggi, la mappa, scadenze e promemoria, modelli, piani che si ripetono, il widget e i backup.',
         help_eyebrow='Aiuto', help_h1='Come funziona Zayvori', help_sub='Una breve guida a ciò che vale la pena sapere.'),
     'id': dict(
-        why='Kenapa Zayvori', templates='Template', describe='Jelaskan', premium='Premium', help='Bantuan', download='Unduh',
+        why='Kenapa Zayvori', templates='Template', describe='Jelaskan', premium='Premium', help='Bantuan', faq='Tanya jawab', planner='Perencana tujuan dengan AI', download='Unduh',
         privacy='Privasi (bahasa Inggris)', terms='Ketentuan (bahasa Inggris)', press='Pers (bahasa Inggris)', home='Zayvori — beranda', menu='Buka menu', language='Bahasa',
         home_title='Zayvori, perencana tujuan: mulai dari langkah berikutnya',
         home_desc='Ubah tujuan menjadi rencana yang bisa diikuti: langkah-langkahnya, apa menunggu apa, dan langkah berikutnya hari ini. Rencana AI pertama gratis. iPhone dan Android.',
@@ -131,7 +120,7 @@ C = {
         help_title='Bantuan dan panduan — Zayvori', help_desc='Cara kerja Zayvori: rencana, Hari ini, peta, jatuh tempo dan pengingat, template, rencana berulang, widget, dan cadangan.',
         help_eyebrow='Bantuan', help_h1='Cara kerja Zayvori', help_sub='Panduan singkat tentang hal-hal yang perlu diketahui.'),
     'ja': dict(
-        why='Zayvori の特長', templates='テンプレート', describe='ことばで作成', premium='Premium', help='ヘルプ', download='ダウンロード',
+        why='Zayvori の特長', templates='テンプレート', describe='ことばで作成', premium='Premium', help='ヘルプ', faq='よくある質問', planner='AI目標プランナー', download='ダウンロード',
         privacy='プライバシーポリシー（英語）', terms='利用規約（英語）', press='プレス向け資料（英語）', home='Zayvori — ホーム', menu='メニューを開く', language='言語',
         home_title='Zayvori — 目標を計画するアプリ。大きな目標も、次の一歩から',
         home_desc='目標を、実行できるプランに。必要なステップ、何が何を待つか、今日の次の一歩がわかります。最初のAIプランは無料。iPhone と Android で。',
@@ -140,7 +129,7 @@ C = {
         help_title='ヘルプとガイド — Zayvori', help_desc='Zayvori の使い方：プラン、今日、マップ、期限とリマインダー、テンプレート、繰り返すプラン、ウィジェット、バックアップ。',
         help_eyebrow='ヘルプ', help_h1='Zayvori の使い方', help_sub='知っておきたいポイントの簡単なガイドです。'),
     'ko': dict(
-        why='왜 Zayvori인가요', templates='템플릿', describe='말로 만들기', premium='Premium', help='도움말', download='다운로드',
+        why='왜 Zayvori인가요', templates='템플릿', describe='말로 만들기', premium='Premium', help='도움말', faq='자주 묻는 질문', planner='AI 목표 플래너', download='다운로드',
         privacy='개인정보처리방침(영어)', terms='이용약관(영어)', press='보도 자료(영어)', home='Zayvori — 홈', menu='메뉴 열기', language='언어',
         home_title='Zayvori 목표 플래너 — 큰 목표도 다음 한 걸음부터',
         home_desc='목표를 따라갈 수 있는 플랜으로. 필요한 단계, 무엇이 무엇을 기다리는지, 오늘의 다음 단계까지 보여 줘요. 첫 AI 플랜은 무료. iPhone과 Android.',
@@ -149,7 +138,7 @@ C = {
         help_title='도움말과 안내 — Zayvori', help_desc='Zayvori 사용법: 플랜, 오늘, 지도, 마감일과 알림, 템플릿, 반복하는 플랜, 위젯, 백업.',
         help_eyebrow='도움말', help_h1='Zayvori 사용법', help_sub='알아 두면 좋은 내용을 짧게 정리했어요.'),
     'zh-hant': dict(
-        why='為什麼選 Zayvori', templates='範本', describe='描述建立', premium='Premium', help='說明', download='下載',
+        why='為什麼選 Zayvori', templates='範本', describe='描述建立', premium='Premium', help='說明', faq='常見問題', planner='AI 目標規劃工具', download='下載',
         privacy='隱私權政策（英文）', terms='使用條款（英文）', press='媒體資料（英文）', home='Zayvori — 首頁', menu='開啟選單', language='語言',
         home_title='Zayvori 目標規劃 App — 大目標，從下一步開始',
         home_desc='把目標變成可以照著走的計畫：有哪些步驟、哪些要等哪些，以及今天的下一步。第一份 AI 計畫免費。iPhone 和 Android 都能用。',
@@ -157,6 +146,54 @@ C = {
         ld_desc='目標規劃與任務管理 App：把個人目標變成可執行的計畫，任務可以等待其他任務或並行進行，讓你看到今天能做的事。可以自己規劃，也可以讓 AI 擬出步驟。不需帳號、離線可用，計畫儲存在你的手機。',
         help_title='說明與指南 — Zayvori', help_desc='Zayvori 的使用方式：計畫、今天、地圖、期限和提醒、範本、重複的計畫、小工具和備份。',
         help_eyebrow='說明', help_h1='Zayvori 如何運作', help_sub='值得知道的重點，簡短說明。'),
+}
+
+# Title and description of the pages that have no other words in C
+PAGES = {
+    'ai-goal-planner': {
+        'en': ('AI goal planner: turn a goal into a plan | Zayvori',
+            'Describe a goal and AI drafts the plan: the steps, what waits for what, and your next step today. Your first AI plan is free. iPhone and Android.'),
+        'es': ('Planificador de metas con IA: de una meta a un plan | Zayvori',
+            'Describe una meta y la IA prepara el plan: los pasos, qué espera a qué y tu próximo paso hoy. Tu primer plan con IA es gratis. iPhone y Android.'),
+        'pt': ('Planejador de metas com IA: de uma meta a um plano | Zayvori',
+            'Descreva uma meta e a IA monta o plano: os passos, o que espera pelo quê e seu próximo passo hoje. Seu primeiro plano com IA é grátis. iPhone e Android.'),
+        'fr': ('Planificateur d’objectifs avec l’IA&#8239;: un objectif, un plan | Zayvori',
+            'Décrivez un objectif et l’IA rédige le plan&#8239;: les étapes, ce qui attend quoi et votre prochaine étape du jour. Premier plan avec l’IA gratuit. iPhone et Android.'),
+        'de': ('KI-Zielplaner: aus einem Ziel wird ein Plan | Zayvori',
+            'Beschreib ein Ziel, und die KI entwirft den Plan: die Schritte, was worauf wartet und dein nächster Schritt heute. Erster KI-Plan kostenlos. iPhone und Android.'),
+        'it': ('Pianificatore di obiettivi con l’IA: da obiettivo a piano | Zayvori',
+            'Descrivi un obiettivo e l’IA prepara il piano: i passi, cosa aspetta cosa e il tuo prossimo passo oggi. Il primo piano con l’IA è gratis. iPhone e Android.'),
+        'id': ('Perencana tujuan dengan AI: dari tujuan jadi rencana | Zayvori',
+            'Jelaskan sebuah tujuan dan AI menyusun rencananya: langkahnya, apa menunggu apa, dan langkah Anda hari ini. Rencana AI pertama gratis. iPhone dan Android.'),
+        'ja': ('AI目標プランナー：目標を実行できるプランに | Zayvori',
+            '目標をことばで伝えると、AIがプランを下書き。必要なステップ、何が何を待つか、今日の次の一歩がわかります。最初のAIプランは無料。iPhone・Android対応。'),
+        'ko': ('AI 목표 플래너: 목표를 플랜으로 | Zayvori',
+            '목표를 설명하면 AI가 플랜 초안을 만들어요. 필요한 단계, 무엇이 무엇을 기다리는지, 오늘 할 다음 단계까지. 첫 AI 플랜은 무료. iPhone과 Android.'),
+        'zh-hant': ('AI 目標規劃工具：把目標變成計畫 | Zayvori',
+            '描述一個目標，AI 就會擬出計畫：有哪些步驟、哪些要等哪些，以及你今天的下一步。第一份 AI 計畫免費。支援 iPhone 和 Android。'),
+    },
+    'faq': {
+        'en': ('Zayvori FAQ: AI, price, privacy and devices',
+            'Short answers about Zayvori: what’s free, what AI does and what it’s sent, which devices it runs on, and how to keep a copy of your plans.'),
+        'es': ('Preguntas sobre Zayvori: IA, precio, privacidad y dispositivos',
+            'Respuestas breves sobre Zayvori: qué es gratis, qué hace la IA y qué se le envía, en qué dispositivos funciona y cómo guardar una copia de tus planes.'),
+        'pt': ('Perguntas sobre o Zayvori: IA, preço, privacidade e aparelhos',
+            'Respostas curtas sobre o Zayvori: o que é grátis, o que a IA faz e o que é enviado a ela, em quais aparelhos funciona e como guardar uma cópia dos seus planos.'),
+        'fr': ('FAQ Zayvori&#8239;: IA, prix, confidentialité et appareils',
+            'Des réponses courtes sur Zayvori&#8239;: ce qui est gratuit, ce que fait l’IA et ce qui lui est envoyé, les appareils compatibles et comment garder une copie de vos plans.'),
+        'de': ('Zayvori FAQ: KI, Preis, Datenschutz und Geräte',
+            'Kurze Antworten zu Zayvori: was kostenlos ist, was die KI macht und was sie bekommt, auf welchen Geräten es läuft und wie du deine Pläne sicherst.'),
+        'it': ('Domande su Zayvori: IA, prezzo, privacy e dispositivi',
+            'Risposte brevi su Zayvori: cosa è gratis, cosa fa l’IA e cosa le viene inviato, su quali dispositivi funziona e come conservare una copia dei tuoi piani.'),
+        'id': ('Tanya jawab Zayvori: AI, harga, privasi, dan perangkat',
+            'Jawaban singkat tentang Zayvori: apa yang gratis, apa yang dikerjakan AI dan apa yang dikirim, perangkat yang didukung, dan cara menyimpan salinan rencana Anda.'),
+        'ja': ('Zayvori のよくある質問：AI、料金、プライバシー、対応機種',
+            'Zayvori についての短い答え。無料でできること、AIがすることと送信される内容、対応する端末、プランのコピーを残す方法。'),
+        'ko': ('Zayvori 자주 묻는 질문: AI, 가격, 개인정보, 기기',
+            'Zayvori에 대한 짧은 답변: 무엇이 무료인지, AI가 무엇을 하고 무엇이 전송되는지, 어떤 기기에서 쓸 수 있는지, 플랜 사본을 보관하는 방법까지.'),
+        'zh-hant': ('Zayvori 常見問題：AI、價格、隱私與裝置',
+            '關於 Zayvori 的簡短解答：哪些免費、AI 會做什麼、會傳送哪些內容、支援哪些裝置，以及如何保留計畫的副本。'),
+    },
 }
 
 # The cookie page, and the cookie banner on every page (analytics.js shows it; hidden without scripts).
@@ -361,9 +398,7 @@ def with_badges(html, code):
 
 
 def url(kind, folder):
-    if kind in ONE_LANGUAGE:
-        return f'/{kind}/'
-    page = '' if kind == 'home' else FILES[kind]
+    page = FILES[kind].removesuffix('index.html')
     return f'/{folder}/{page}' if folder else f'/{page}'
 
 
@@ -391,17 +426,15 @@ def header(kind, code, folder, short):
     c = C[code]
     home = url('home', folder)
     current = ' aria-current="true"'  # kept out of the f-string: Python before 3.12 allows no backslash there
-    target = 'home' if kind in ONE_LANGUAGE else kind  # a one-language page's other languages: their home pages
     menu = '\n'.join(
-        f'          <li><a href="{url(kind if k == code else target, f)}" lang="{hl}" hreflang="{hr}"{current if k == code else ""}>{name}</a></li>'
+        f'          <li><a href="{url(kind, f)}" lang="{hl}" hreflang="{hr}"{current if k == code else ""}>{name}</a></li>'
         for (k, f, hl, hr, _, name, _) in LANGS)
     extra = (f'''        <a href="{home}#describe">{c['describe']}</a>
         <a href="{home}#premium">{c['premium']}</a>
-''' if kind == 'home' or kind in ONE_LANGUAGE else '')
+''' if kind in WHOLE else '')
     current = ' aria-current="page"' if kind == 'help' else ''
     here = ' aria-current="page"' if kind == 'faq' else ''
-    faq = f'        <a href="/faq/"{here}>FAQ</a>\n' if code == 'en' else ''  # the FAQ is in English only
-    long = ' nav--long' if extra and code == 'en' else ''  # see styles.css
+    long = ' nav--long' if extra else ''  # see styles.css
     return f'''  <header class="nav{long}">
     <div class="nav__inner container">
       <a href="{home}" class="nav__logo" aria-label="{c['home']}">
@@ -412,7 +445,8 @@ def header(kind, code, folder, short):
         <a href="{home}#why">{c['why']}</a>
         <a href="{home}#templates">{c['templates']}</a>
 {extra}        <a href="{url('help', folder)}"{current}>{c['help']}</a>
-{faq}        <a href="{PLAY}" class="btn btn--primary btn--sm" target="_blank" rel="noopener">{c['download']}</a>
+        <a href="{url('faq', folder)}"{here}>{c['faq']}</a>
+        <a href="{PLAY}" class="btn btn--primary btn--sm" target="_blank" rel="noopener">{c['download']}</a>
       </nav>
       <details class="nav__lang">
         <summary aria-label="{c['language']}" title="{c['language']}">{GLOBE}<span>{short}</span>{CARET}</summary>
@@ -432,9 +466,7 @@ def footer(kind, code, folder):
     home = url('home', folder)
     current = ' aria-current="page"' if kind == 'help' else ''
     here = ' aria-current="page"' if kind == 'ai-goal-planner' else ''
-    planner = f'          <a href="/ai-goal-planner/"{here}>AI goal planner</a>\n' if code == 'en' else ''
-    here = ' aria-current="page"' if kind == 'faq' else ''
-    faq = f'          <a href="/faq/"{here}>FAQ</a>\n' if code == 'en' else ''
+    here_faq = ' aria-current="page"' if kind == 'faq' else ''
     return f'''  <footer class="footer">
     <div class="container">
       <div class="footer__inner">
@@ -445,8 +477,10 @@ def footer(kind, code, folder):
         <nav class="footer__links" aria-label="Footer">
           <a href="{home}#why">{c['why']}</a>
           <a href="{home}#templates">{c['templates']}</a>
-{planner}          <a href="{url('help', folder)}"{current}>{c['help']}</a>
-{faq}          <a href="/press.html">{c['press']}</a>
+          <a href="{url('ai-goal-planner', folder)}"{here}>{c['planner']}</a>
+          <a href="{url('help', folder)}"{current}>{c['help']}</a>
+          <a href="{url('faq', folder)}"{here_faq}>{c['faq']}</a>
+          <a href="/press.html">{c['press']}</a>
         </nav>
       </div>
       <div class="footer__bottom">
@@ -477,14 +511,14 @@ def footer(kind, code, folder):
 
 def head(kind, code, folder, html_lang, og_locale):
     c = C[code]
-    one = ONE_LANGUAGE.get(kind)
-    title, desc = (one['title'], one['desc']) if one else {'home': (c['home_title'], c['home_desc']), 'help': (c['help_title'], c['help_desc']),
+    one = PAGES.get(kind, {}).get(code)
+    title, desc = one if one else {'home': (c['home_title'], c['home_desc']), 'help': (c['help_title'], c['help_desc']),
                    'cookies': (COOKIES[code]['title'], COOKIES[code]['desc'])}[kind]
     alternates = '\n'.join(f'  <link rel="alternate" hreflang="{hr}" href="{SITE}{url(kind, f)}" />' for (_, f, _, hr, _, _, _) in LANGS)
     alternates += f'\n  <link rel="alternate" hreflang="x-default" href="{SITE}{url(kind, "")}" />'
     og = ''
+    others = '\n'.join(f'  <meta property="og:locale:alternate" content="{loc}" />' for (k, _, _, _, loc, _, _) in LANGS if k != code)
     if one:
-        alternates = ''
         og = f'''
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Zayvori" />
@@ -495,6 +529,7 @@ def head(kind, code, folder, html_lang, og_locale):
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="{og_locale}" />
+{others}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="{SITE}/assets/og-image.png" />
 
@@ -502,15 +537,14 @@ def head(kind, code, folder, html_lang, og_locale):
   {{
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "{title}",
-    "description": "{desc}",
+    "name": "{htmllib.unescape(title)}",
+    "description": "{htmllib.unescape(desc)}",
     "inLanguage": "{html_lang}",
     "url": "{SITE}{url(kind, folder)}",
     "isPartOf": {{ "@type": "WebSite", "name": "Zayvori", "url": "{SITE}/" }}
   }}
   </script>'''
     if kind == 'home':
-        others = '\n'.join(f'  <meta property="og:locale:alternate" content="{loc}" />' for (k, _, _, _, loc, _, _) in LANGS if k != code)
         og = f'''
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Zayvori" />
@@ -544,7 +578,7 @@ def head(kind, code, folder, html_lang, og_locale):
   }}
   </script>'''
     font = '\n  <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />' if kind == 'home' or one else ''
-    redirect = REDIRECT if code == 'en' and not one else ''
+    redirect = REDIRECT if code == 'en' else ''
     # Site ownership checks: inert meta tags, no requests. Pinterest reads the home page.
     verify = '  <meta name="p:domain_verify" content="114b1fce8092e500bb66a118ced883cd" />\n' if (kind == 'home' and code == 'en') else ''
     return f'''<!DOCTYPE html>
@@ -555,7 +589,8 @@ def head(kind, code, folder, html_lang, og_locale):
 {redirect}  <title>{title}</title>
   <meta name="description" content="{desc}" />
 {verify}  <link rel="canonical" href="{SITE}{url(kind, folder)}" />
-{alternates + chr(10) if alternates else ''}  <meta name="theme-color" content="#6A4DFF" />{og}
+{alternates}
+  <meta name="theme-color" content="#6A4DFF" />{og}
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />{font}
   <link rel="stylesheet" href="/styles.css" />
@@ -568,7 +603,7 @@ def head(kind, code, folder, html_lang, og_locale):
 def page(kind, code, folder, html_lang, og_locale, short):
     c = C[code]
     top = head(kind, code, folder, html_lang, og_locale) + '\n' + consent(code) + '\n\n' + header(kind, code, folder, short) + '\n\n'
-    if kind == 'home' or kind in ONE_LANGUAGE:
+    if kind in WHOLE:
         main = f'  <main>\n{indent(with_badges(read(kind, code), code), 4)}\n  </main>\n\n'
     else:
         eyebrow, h1, sub = ((c['help_eyebrow'], c['help_h1'], c['help_sub']) if kind == 'help'
@@ -604,8 +639,6 @@ def sitemap():
         alts = [(hr, url(kind, f)) for (_, f, _, hr, _, _, _) in LANGS] + [('x-default', url(kind, ''))]
         for (_, f, *_rest) in LANGS:
             out += entry(url(kind, f), alts, UPDATED[kind])
-    for kind, one in ONE_LANGUAGE.items():
-        out += f'  <url><loc>{SITE}{url(kind, "")}</loc><lastmod>{one["updated"]}</lastmod></url>\n'
     out += f'  <url><loc>{SITE}/privacy.html</loc><lastmod>2027-01-01</lastmod></url>\n'
     out += f'  <url><loc>{SITE}/terms.html</loc><lastmod>2026-12-16</lastmod></url>\n'
     out += f'  <url><loc>{SITE}/press.html</loc><lastmod>2026-12-16</lastmod></url>\n</urlset>\n'
@@ -628,12 +661,6 @@ def main():
             os.makedirs(os.path.dirname(out), exist_ok=True)
             io.open(out, 'w', encoding='utf-8', newline='\n').write(html)
             print('wrote', os.path.relpath(out, ROOT))
-    for kind in ONE_LANGUAGE:
-        code, folder, html_lang, _, og_locale, _, short = LANGS[0]
-        out = os.path.join(ROOT, kind, 'index.html')
-        os.makedirs(os.path.dirname(out), exist_ok=True)
-        io.open(out, 'w', encoding='utf-8', newline='\n').write(page(kind, code, folder, html_lang, og_locale, short))
-        print('wrote', os.path.relpath(out, ROOT))
     for name in HAND_MADE:
         path = os.path.join(ROOT, name)
         html = io.open(path, encoding='utf-8').read()

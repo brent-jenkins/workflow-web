@@ -73,6 +73,8 @@ p { margin: 0; }
 .hl { color: var(--violet); }
 /* Japanese and Chinese break lines between any two characters: keep the highlighted phrase ("次の一歩") whole. */
 :lang(ja) .hl, :lang(zh) .hl, :lang(ko) .hl { white-space: nowrap; }
+html:not(:lang(en)) .describe__more .btn { text-wrap: balance; word-break: auto-phrase; }
+:lang(ja) .hero--page h1, :lang(ja) .gp h2, :lang(ja) .gp h3 { word-break: auto-phrase; } /* break between phrases, where the browser can */
 /* Korean breaks lines between words, not inside them. */
 :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
 
@@ -170,7 +172,7 @@ body:has(> .consent:not([hidden])) { padding-bottom: 110px; } /* so it never hid
 .nav__lang-menu a[aria-current] { color: var(--violet); font-weight: 700; }
 .nav__hamburger span { display: block; width: 22px; height: 2px; background: var(--ink); margin: 5px 0; border-radius: 2px; transition: .2s; }
 
-/* English home, planner and FAQ: the menu with FAQ in it is the longest, so on tablets it sits closer together. */
+/* Home, planner and FAQ: their menu is the longest, so on tablets it sits closer together. */
 @media (min-width: 761px) and (max-width: 959px) {
   .nav--long .nav__links { gap: 16px; }
   .nav--long .nav__links a { white-space: nowrap; }
@@ -178,6 +180,21 @@ body:has(> .consent:not([hidden])) { padding-bottom: 110px; } /* so it never hid
   .nav--long .nav__lang { margin-left: 12px; }
 }
 @media (min-width: 761px) and (max-width: 849px) { .nav--long .nav__logo-text { display: none; } } /* the mark alone */
+/* The other languages' words are longer, so theirs sits closer together for longer. */
+@media (min-width: 761px) and (max-width: 1119px) {
+  html:not(:lang(en)) .nav--long .nav__links { gap: 16px; }
+  html:not(:lang(en)) .nav--long .nav__links a { white-space: nowrap; }
+  html:not(:lang(en)) .nav--long .nav__links a:not(.btn) { font-size: 14px; }
+  html:not(:lang(en)) .nav--long .nav__lang { margin-left: 12px; }
+}
+@media (min-width: 761px) and (max-width: 959px) { html:not(:lang(en)) .nav--long .nav__logo-text { display: none; } }
+@media (min-width: 761px) and (max-width: 859px) {
+  html:not(:lang(en)) .nav--long .nav__links { gap: 11px; }
+  html:not(:lang(en)) .nav--long .nav__links a:not(.btn) { font-size: 13px; }
+  html:not(:lang(en)) .nav--long .nav__lang { margin-left: 8px; }
+}
+@media (min-width: 761px) and (max-width: 829px) { html:lang(ja) .nav--long .nav__links a:not(.btn) { font-size: 12px; } }
+@media (min-width: 860px) and (max-width: 899px) { html:lang(ja) .nav--long .nav__links a:not(.btn) { font-size: 13px; } }
 
 @media (max-width: 760px) {
   .nav__hamburger { display: block; }
