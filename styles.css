@@ -417,7 +417,6 @@ body:has(> .consent:not([hidden])) { padding-bottom: 110px; } /* so it never hid
 .gp-card--wide figure { margin: 0; }
 .gp-card--wide figcaption { color: var(--muted); font-size: 15px; text-align: center; text-wrap: balance; margin-bottom: 20px; }
 .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.tiers strong { color: var(--ink); }
 @media (max-width: 900px) {
   .hero.hero--page { padding: 32px 0 40px; }
   .hero--page .hero__visual { padding-bottom: 0; }
@@ -449,7 +448,6 @@ body:has(> .consent:not([hidden])) { padding-bottom: 110px; } /* so it never hid
 .faq h2 { font-size: clamp(26px, 3vw, 32px); margin: 56px 0 24px; }
 .faq h2:first-child { margin-top: 0; }
 .faq h2, .faq .also div { scroll-margin-top: 96px; }
-.faq .also strong { color: var(--ink); }
 .faq .also div:last-child:nth-child(odd) { grid-column: 1 / -1; } /* no hole beside an odd one */
 .faq .also dd { max-width: 720px; }
 .faq-download { padding-top: 0; }
