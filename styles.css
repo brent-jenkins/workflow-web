@@ -289,6 +289,32 @@ body:has(> .consent:not([hidden])) { padding-bottom: 110px; } /* so it never hid
 @media (max-width: 900px) { .journey { gap: 24px; } .journey .phone--small { width: 100%; max-width: 280px; } }
 @media (max-width: 760px) { .journey { grid-template-columns: 1fr; gap: 44px; max-width: 420px; margin: 0 auto; } }
 
+/* ---------- One real recording, as a wide video ([data-story]) ----------
+   Its captions are in the picture, so it needs room: below 700px, and on a
+   phone held sideways, the section isn't shown and nothing in it is downloaded
+   (the three screenshots above tell the same story). */
+.section--story { display: none; padding-top: 0; }
+@media (min-width: 700px) and (min-height: 500px) { .section--story { display: block; } }
+.story__screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--violet-soft); border: 1px solid var(--border); border-radius: 32px; }
+.story__screen img, .story__screen video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* One line: button, note, and the transcript's link at the right edge. The transcript spans the whole row behind the
+   other two, so it opens full width underneath without moving them; the third column keeps the note clear of its link. */
+.story__bar { display: grid; grid-template-columns: auto minmax(0, 1fr) 11.5em; column-gap: 20px; align-items: start; margin-top: 20px; }
+.story__bar > * { grid-row: 1; }
+.story__toggle, .story__bar p { position: relative; z-index: 1; }
+.story__toggle { grid-column: 1; }
+.story__bar p { grid-column: 2; min-height: 44px; display: flex; align-items: center; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.story__toggle {
+  font: 600 16px/1 var(--display); color: var(--ink); background: var(--surface); min-width: 132px; min-height: 44px; padding: 0 20px;
+  border: 1.5px solid #8A8AA0; border-radius: 999px; cursor: pointer;
+}
+.story__toggle:hover { border-color: var(--violet); color: var(--violet); }
+.story__transcript { grid-column: 1 / -1; }
+.story__transcript summary { width: fit-content; margin-left: auto; padding: 10px 0; font-size: 16px; line-height: 24px; color: var(--violet); font-weight: 600; cursor: pointer; }
+.story__transcript ol { max-width: 760px; margin: 12px 0 0; padding-left: 24px; }
+.story__transcript li { margin-top: 10px; color: var(--muted); }
+.story__transcript strong { color: var(--ink); }
+
 /* ---------- The difference: a plain list beside the To do view ---------- */
 .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
 .compare__side {

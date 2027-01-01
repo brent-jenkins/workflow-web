@@ -62,3 +62,35 @@
     }).observe(v);
   });
 })();
+
+// The home page's wide video ([data-story], English only so far). The file is fetched only as it comes near the screen,
+// never on phones, where styles.css hides the section. It plays while it can be seen, unless the visitor paused it.
+// With "reduce motion" on the device it waits for the button. Stores nothing.
+(function () {
+  var box = document.querySelector('[data-story]');
+  if (!box) return;
+  var v = box.querySelector('video'), b = box.querySelector('.story__toggle');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wanted = !reduce, seen = false;
+  var label = function () { b.textContent = b.getAttribute(v.paused ? 'data-play' : 'data-pause'); };
+  var start = function () { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(label); };
+  v.controls = false; // the button below is the control
+  b.hidden = false;
+  label();
+  v.addEventListener('play', label);
+  v.addEventListener('pause', label);
+  b.addEventListener('click', function () { wanted = v.paused; if (wanted) start(); else v.pause(); });
+  if (!('IntersectionObserver' in window)) return;
+  if (!reduce) {
+    var near = new IntersectionObserver(function (e) {
+      if (e[e.length - 1].isIntersecting) { v.preload = 'auto'; near.disconnect(); }
+    }, { rootMargin: '400px 0px' });
+    near.observe(v);
+  }
+  new IntersectionObserver(function (e) {
+    var r = e[e.length - 1].intersectionRatio, was = seen;
+    seen = r >= 0.3;
+    if (seen && !was && wanted) start();
+    if (!r) v.pause();
+  }, { threshold: [0, 0.3] }).observe(v);
+})();
