@@ -29,7 +29,8 @@ PLAY = 'https://play.google.com/store/apps/details?id=com.zayvori.workflow'
 # No country in the path, so Apple opens each visitor's own storefront.
 APPSTORE = 'https://apps.apple.com/app/zayvori-next-step-to-do-list/id6843317455'
 SITE = 'https://zayvori.com'
-TODAY = '2026-12-16'
+# When each kind of page last changed, for the sitemap
+UPDATED = {'home': '2027-01-01', 'help': '2026-12-16'}
 
 # code, folder, html lang, hreflang, og:locale, name in itself, menu code
 LANGS = [
@@ -380,14 +381,14 @@ def page(kind, code, folder, html_lang, og_locale, short):
 
 
 def sitemap():
-    def entry(loc, alts):
+    def entry(loc, alts, updated):
         links = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{u}" />' for h, u in alts)
-        return f'  <url>\n    <loc>{SITE}{loc}</loc><lastmod>{TODAY}</lastmod>{links}\n  </url>\n'
+        return f'  <url>\n    <loc>{SITE}{loc}</loc><lastmod>{updated}</lastmod>{links}\n  </url>\n'
     out = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     for kind in ('home', 'help'):
         alts = [(hr, url(kind, f)) for (_, f, _, hr, _, _, _) in LANGS] + [('x-default', url(kind, ''))]
         for (_, f, *_rest) in LANGS:
-            out += entry(url(kind, f), alts)
+            out += entry(url(kind, f), alts, UPDATED[kind])
     out += f'  <url><loc>{SITE}/privacy.html</loc><lastmod>2026-12-16</lastmod></url>\n'
     out += f'  <url><loc>{SITE}/terms.html</loc><lastmod>2026-12-16</lastmod></url>\n'
     out += f'  <url><loc>{SITE}/press.html</loc><lastmod>2026-12-16</lastmod></url>\n</urlset>\n'
