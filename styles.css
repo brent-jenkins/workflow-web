@@ -161,6 +161,8 @@ p { margin: 0; }
 .hero { padding: 72px 0 96px; overflow: hidden; }
 .hero__inner { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
 .hero h1 { font-size: clamp(40px, 6vw, 66px); margin-top: 16px; }
+/* Longer headlines: smaller, so the store badges stay near the top. */
+:lang(fr) .hero h1, :lang(es) .hero h1, :lang(id) .hero h1, :lang(de) .hero h1 { font-size: clamp(34px, 4.6vw, 54px); }
 .hero__lede { font-size: 19px; color: var(--muted); margin-top: 22px; max-width: 520px; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
 .hero__note { margin-top: 18px; font-size: 14px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
@@ -182,7 +184,7 @@ p { margin: 0; }
    workflow-app/scripts/make-store-assets.js --web) ---------- */
 .phone {
   position: relative; z-index: 1;
-  width: 330px; padding: 10px; border-radius: 44px;
+  width: 330px; max-width: 100%; padding: 10px; border-radius: 44px;
   background: #1B1B28; box-shadow: var(--shadow-lg);
 }
 .phone img { width: 100%; height: auto; border-radius: 34px; }
@@ -214,6 +216,24 @@ p { margin: 0; }
 @media (max-width: 900px) { .hero__visual { padding-bottom: 40px; } }
 @media (max-width: 420px) { .phone { width: 300px; } .notif { right: 0; bottom: 0; width: 220px; } }
 
+/* ---------- From a goal to your next step (#plan): three real screenshots of
+   one plan, side by side, each cut off at the same height like a phone rising
+   into view. The caption carries the meaning; the pictures are in English. */
+.phone--cut { padding-bottom: 0; border-radius: 44px 44px 0 0; box-shadow: none; }
+.phone--cut img { aspect-ratio: 640 / 990; object-fit: cover; object-position: top; border-radius: 34px 34px 0 0; }
+.journey { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; align-items: start; }
+.journey__step { margin: 0; }
+.journey .phone--small { width: 300px; }
+.journey figcaption { border-top: 1px solid var(--border); padding-top: 20px; }
+.journey h3 { font-size: 22px; }
+.journey figcaption p { color: var(--muted); margin-top: 8px; font-size: 16px; }
+.journey__own { margin-top: 44px; max-width: 720px; }
+.journey__own p { color: var(--muted); font-size: 18px; }
+.journey__own p + p { margin-top: 10px; }
+.journey__own strong { color: var(--ink); }
+@media (max-width: 900px) { .journey { gap: 24px; } .journey .phone--small { width: 100%; max-width: 280px; } }
+@media (max-width: 760px) { .journey { grid-template-columns: 1fr; gap: 44px; max-width: 420px; margin: 0 auto; } }
+
 /* ---------- The difference: a plain list beside the To do view ---------- */
 .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
 .compare__side {
@@ -230,18 +250,18 @@ p { margin: 0; }
 .plainlist li::before { content: ''; width: 18px; height: 18px; flex: none; border-radius: 5px; border: 2px solid #B3B3C6; }
 .compare__verdict { color: var(--muted); font-size: 16px; margin-top: auto; }
 .compare__verdict--bad { color: #8A4A4A; }
-@media (max-width: 800px) { .compare { grid-template-columns: 1fr; } }
+@media (max-width: 800px) { .compare { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 420px) { .compare__side { padding: 26px 20px; } }
 
-/* ---------- Describe it: copy beside two overlapping phones ---------- */
+/* ---------- Describe it: copy beside a phone ---------- */
 .describe { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
 .describe h2 { font-size: clamp(30px, 4vw, 42px); margin-top: 10px; }
 .describe__copy p { color: var(--muted); margin-top: 16px; font-size: 18px; }
 .describe__copy .describe__note { font-size: 15px; }
 .describe__shots { display: flex; justify-content: center; align-items: flex-start; }
 .describe__shots .phone--small { width: 250px; margin: 0; }
-.describe__second { margin: 64px 0 0 -40px !important; }
 @media (max-width: 900px) {
-  .describe { grid-template-columns: 1fr; text-align: center; }
+  .describe { grid-template-columns: minmax(0, 1fr); text-align: center; }
   .describe__shots .phone--small { width: 200px; }
 }
 
@@ -258,29 +278,14 @@ p { margin: 0; }
 @media (max-width: 900px) { .templates { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .templates { grid-template-columns: 1fr; } }
 
-/* ---------- Features ---------- */
-.features__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.feature {
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 28px; box-shadow: 0 2px 10px rgba(42,31,102,.04);
-}
-.feature__icon {
-  width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
-  background: var(--violet-soft); color: var(--violet); margin-bottom: 18px;
-}
-.feature__icon svg { width: 24px; height: 24px; }
-.feature h3 { font-size: 20px; }
-.feature p { color: var(--muted); margin-top: 8px; font-size: 16px; }
-@media (max-width: 900px) { .features__grid { grid-template-columns: 1fr 1fr; } }
-/* The little things: a plain two-column list, no cards or icons. */
+/* ---------- Premium and the little things: a plain two-column list, no cards or icons ---------- */
 .also { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 56px; }
 .also div { border-top: 1px solid var(--border); padding-top: 18px; }
 .also dt { font-family: var(--display); font-weight: 700; font-size: 19px; }
 .also dd { color: var(--muted); margin: 6px 0 0; font-size: 16px; }
 @media (max-width: 700px) { .also { grid-template-columns: 1fr; } }
-/* Premium: the same cards, four across, then the price. */
+/* Premium: the list, then the price. */
 .premium { background: linear-gradient(180deg, var(--violet-soft), transparent 70%); }
-.premium__grid { grid-template-columns: repeat(4, 1fr); }
 .premium__price { text-align: center; max-width: 640px; margin: 36px auto 0; color: var(--muted); }
 .premium__first { margin-top: 12px; color: var(--ink); font-weight: 600; }
 .premium__fair { font-size: 15px; margin-top: 12px; }
@@ -288,8 +293,6 @@ p { margin: 0; }
   display: inline-block; color: #FFFFFF; font-weight: 700; padding: 8px 18px; border-radius: 999px; margin-bottom: 12px;
   background: linear-gradient(90deg, #6A4DFF, #C34DFF);
 }
-@media (max-width: 1000px) { .premium__grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 600px) { .features__grid { grid-template-columns: 1fr; } }
 
 /* ---------- Map band (dark) ---------- */
 .mapband { background: var(--night); color: #F2F2FA; position: relative; overflow: hidden; }
