@@ -441,6 +441,20 @@ body:has(> .consent:not([hidden])) { padding-bottom: 110px; } /* so it never hid
   .gp-card__copy { padding-bottom: 0; }
 }
 
+/* ---------- /faq/: every question open on the page, in the home page's two columns ---------- */
+.faq__toc { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.faq__toc a { display: inline-block; padding: 3px 0; font-weight: 600; text-decoration: none; }
+.faq__toc a:hover { text-decoration: underline; }
+.faq { padding: 24px 0 56px; }
+.faq h2 { font-size: clamp(26px, 3vw, 32px); margin: 56px 0 24px; }
+.faq h2:first-child { margin-top: 0; }
+.faq h2, .faq .also div { scroll-margin-top: 96px; }
+.faq .also strong { color: var(--ink); }
+.faq .also div:last-child:nth-child(odd) { grid-column: 1 / -1; } /* no hole beside an odd one */
+.faq .also dd { max-width: 720px; }
+.faq-download { padding-top: 0; }
+@media (max-width: 700px) { .faq h2 { margin: 44px 0 18px; } .faq .also { gap: 22px; } }
+
 /* ---------- Footer ---------- */
 .footer { padding: 48px 0 40px; color: var(--muted); font-size: 15px; }
 .footer__inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }

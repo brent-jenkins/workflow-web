@@ -23,7 +23,7 @@ Run from the repo root:  python tools/make_pages.py
   ?lang=en stops it. It reads the browser's language and the referrer and
   stores nothing. Search engines crawl in English and aren't redirected.
 - ONE_LANGUAGE pages are in English only (ai-goal-planner-src/en.html makes
-  /ai-goal-planner/). They have no hreflang alternates and no language redirect,
+  /ai-goal-planner/, faq-src/en.html makes /faq/). They have no hreflang alternates and no language redirect,
   since there is no other version to send anyone to; their globe menu leads to
   each language's home page.
 - One Spanish (Latin America's) and one Portuguese (Brazil's), for every
@@ -44,6 +44,10 @@ ONE_LANGUAGE = {
     'ai-goal-planner': dict(
         title='AI goal planner: turn a goal into a plan | Zayvori',
         desc='Describe a goal and AI drafts the plan: the steps, what waits for what, and your next step today. Your first AI plan is free. iPhone and Android.',
+        updated='2027-01-01'),
+    'faq': dict(
+        title='Zayvori FAQ: AI, price, privacy and devices',
+        desc='Short answers about Zayvori: what’s free, what AI does and what it’s sent, which devices it runs on, and how to keep a copy of your plans.',
         updated='2027-01-01'),
 }
 HAND_MADE = ('privacy.html', 'terms.html', 'press.html')
