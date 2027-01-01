@@ -269,7 +269,7 @@ body:has(> .consent:not([hidden])) { padding-bottom: 110px; } /* so it never hid
 .notif__actions { display: flex; gap: 16px; margin-top: 8px; color: var(--violet); font-weight: 700; }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @media (max-width: 900px) { .hero__visual { padding-bottom: 40px; } }
-@media (max-width: 420px) { .phone { width: 300px; } .notif { right: 0; bottom: 0; width: 220px; } }
+@media (max-width: 420px) { .hero__inner > *, .mapband__inner > * { min-width: 0; } .phone { width: 300px; max-width: 100%; } .notif { right: 0; bottom: 0; width: 220px; } }
 
 /* ---------- From a goal to your next step (#plan): three real screenshots of
    one plan, side by side, each cut off at the same height like a phone rising
@@ -277,8 +277,8 @@ body:has(> .consent:not([hidden])) { padding-bottom: 110px; } /* so it never hid
 .phone--cut { padding-bottom: 0; border-radius: 44px 44px 0 0; box-shadow: none; }
 .phone--cut img { aspect-ratio: 640 / 990; object-fit: cover; object-position: top; border-radius: 34px 34px 0 0; }
 .journey { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; align-items: start; }
-.journey__step { margin: 0; }
-.journey .phone--small { width: 300px; }
+.journey__step { margin: 0; min-width: 0; }
+.journey .phone--small { width: 300px; max-width: 100%; }
 .journey figcaption { border-top: 1px solid var(--border); padding-top: 20px; }
 .journey h3 { font-size: 22px; }
 .journey figcaption p { color: var(--muted); margin-top: 8px; font-size: 16px; }
