@@ -386,6 +386,31 @@ body:has(> .consent:not([hidden])) { padding-bottom: 110px; } /* so it never hid
 @media (max-width: 480px) { .stores { gap: 11px; } .store-badge img { height: 44px; } }
 @media (max-width: 340px) { .store-badge img { height: 40px; } } /* Apple's minimum */
 
+/* ---------- /ai-goal-planner/: the home page's pieces, rearranged ---------- */
+.hero.hero--page h1 { font-size: clamp(34px, 4.6vw, 54px); }
+.path { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin: 0; padding: 0; counter-reset: path; }
+.path li { counter-increment: path; position: relative; border-top: 2px solid var(--violet); padding-top: 16px; }
+.path li:not(:last-child)::after { content: '→'; content: '→' / ''; position: absolute; right: -25px; top: -15px; color: var(--violet); font-weight: 700; }
+.path a { display: block; font-family: var(--display); font-weight: 700; font-size: 19px; color: var(--ink); text-decoration: none; }
+.path a:hover { color: var(--violet); }
+.path a::before { content: counter(path) '. '; color: var(--violet); }
+@media (max-width: 760px) {
+  .path { grid-template-columns: 1fr; gap: 30px; }
+  .path li { padding-top: 12px; }
+  .path li:not(:last-child)::after { content: '↓'; content: '↓' / ''; right: auto; left: 0; top: auto; bottom: -27px; }
+}
+.describe--flip .describe__copy { order: 2; }
+.describe .phone--goal img { aspect-ratio: 640 / 905; } /* ends above the phone's keyboard */
+.journey--two { grid-template-columns: repeat(2, minmax(0, 360px)); justify-content: center; gap: 72px; }
+.shot { margin: 0; }
+.describe .shot .phone--small { margin: 0 auto; }
+.describe--big .describe__shots .phone--small { width: 300px; }
+.shot figcaption { color: var(--muted); font-size: 14px; margin: 14px auto 0; max-width: 250px; text-align: center; }
+.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.tiers strong { color: var(--ink); }
+@media (max-width: 900px) { .describe--flip .describe__copy { order: 0; } .tiers { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .journey--two { grid-template-columns: 1fr; gap: 44px; } }
+
 /* ---------- Footer ---------- */
 .footer { padding: 48px 0 40px; color: var(--muted); font-size: 15px; }
 .footer__inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }

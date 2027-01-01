@@ -22,6 +22,10 @@ Run from the repo root:  python tools/make_pages.py
   ?from=, the host of the site or search engine that sent the visitor.
   ?lang=en stops it. It reads the browser's language and the referrer and
   stores nothing. Search engines crawl in English and aren't redirected.
+- ONE_LANGUAGE pages are in English only (ai-goal-planner-src/en.html makes
+  /ai-goal-planner/). They have no hreflang alternates and no language redirect,
+  since there is no other version to send anyone to; their globe menu leads to
+  each language's home page.
 - One Spanish (Latin America's) and one Portuguese (Brazil's), for every
   country, as in the app. hreflang "es" and "pt" so every search finds them.
 """
@@ -35,6 +39,13 @@ SITE = 'https://zayvori.com'
 # When each kind of page last changed, for the sitemap
 UPDATED = {'home': '2027-01-01', 'help': '2026-12-16', 'cookies': '2027-01-01'}
 FILES = {'home': 'index.html', 'help': 'help.html', 'cookies': 'cookies.html'}
+# English only: each is <name>-src/en.html, served at /<name>/
+ONE_LANGUAGE = {
+    'ai-goal-planner': dict(
+        title='AI goal planner: turn a goal into a plan | Zayvori',
+        desc='Describe a goal and AI drafts the plan: the steps, what waits for what, and your next step today. Your first AI plan is free. iPhone and Android.',
+        updated='2027-01-01'),
+}
 HAND_MADE = ('privacy.html', 'terms.html', 'press.html')
 
 # code, folder, html lang, hreflang, og:locale, name in itself, menu code
@@ -346,6 +357,8 @@ def with_badges(html, code):
 
 
 def url(kind, folder):
+    if kind in ONE_LANGUAGE:
+        return f'/{kind}/'
     page = '' if kind == 'home' else FILES[kind]
     return f'/{folder}/{page}' if folder else f'/{page}'
 
@@ -374,12 +387,13 @@ def header(kind, code, folder, short):
     c = C[code]
     home = url('home', folder)
     current = ' aria-current="true"'  # kept out of the f-string: Python before 3.12 allows no backslash there
+    target = 'home' if kind in ONE_LANGUAGE else kind  # a one-language page's other languages: their home pages
     menu = '\n'.join(
-        f'          <li><a href="{url(kind, f)}" lang="{hl}" hreflang="{hr}"{current if k == code else ""}>{name}</a></li>'
+        f'          <li><a href="{url(kind if k == code else target, f)}" lang="{hl}" hreflang="{hr}"{current if k == code else ""}>{name}</a></li>'
         for (k, f, hl, hr, _, name, _) in LANGS)
     extra = (f'''        <a href="{home}#describe">{c['describe']}</a>
         <a href="{home}#premium">{c['premium']}</a>
-''' if kind == 'home' else '')
+''' if kind == 'home' or kind in ONE_LANGUAGE else '')
     current = ' aria-current="page"' if kind == 'help' else ''
     return f'''  <header class="nav">
     <div class="nav__inner container">
@@ -452,11 +466,38 @@ def footer(kind, code, folder):
 
 def head(kind, code, folder, html_lang, og_locale):
     c = C[code]
-    title, desc = {'home': (c['home_title'], c['home_desc']), 'help': (c['help_title'], c['help_desc']),
+    one = ONE_LANGUAGE.get(kind)
+    title, desc = (one['title'], one['desc']) if one else {'home': (c['home_title'], c['home_desc']), 'help': (c['help_title'], c['help_desc']),
                    'cookies': (COOKIES[code]['title'], COOKIES[code]['desc'])}[kind]
     alternates = '\n'.join(f'  <link rel="alternate" hreflang="{hr}" href="{SITE}{url(kind, f)}" />' for (_, f, _, hr, _, _, _) in LANGS)
     alternates += f'\n  <link rel="alternate" hreflang="x-default" href="{SITE}{url(kind, "")}" />'
     og = ''
+    if one:
+        alternates = ''
+        og = f'''
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Zayvori" />
+  <meta property="og:title" content="{title}" />
+  <meta property="og:description" content="{desc}" />
+  <meta property="og:url" content="{SITE}{url(kind, folder)}" />
+  <meta property="og:image" content="{SITE}/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="{og_locale}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="{SITE}/assets/og-image.png" />
+
+  <script type="application/ld+json">
+  {{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "{title}",
+    "description": "{desc}",
+    "inLanguage": "{html_lang}",
+    "url": "{SITE}{url(kind, folder)}",
+    "isPartOf": {{ "@type": "WebSite", "name": "Zayvori", "url": "{SITE}/" }}
+  }}
+  </script>'''
     if kind == 'home':
         others = '\n'.join(f'  <meta property="og:locale:alternate" content="{loc}" />' for (k, _, _, _, loc, _, _) in LANGS if k != code)
         og = f'''
@@ -491,8 +532,8 @@ def head(kind, code, folder, html_lang, og_locale):
     "image": "{SITE}/assets/favicon.svg"
   }}
   </script>'''
-    font = '\n  <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />' if kind == 'home' else ''
-    redirect = REDIRECT if code == 'en' else ''
+    font = '\n  <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />' if kind == 'home' or one else ''
+    redirect = REDIRECT if code == 'en' and not one else ''
     # Site ownership checks: inert meta tags, no requests. Pinterest reads the home page.
     verify = '  <meta name="p:domain_verify" content="114b1fce8092e500bb66a118ced883cd" />\n' if (kind == 'home' and code == 'en') else ''
     return f'''<!DOCTYPE html>
@@ -503,8 +544,7 @@ def head(kind, code, folder, html_lang, og_locale):
 {redirect}  <title>{title}</title>
   <meta name="description" content="{desc}" />
 {verify}  <link rel="canonical" href="{SITE}{url(kind, folder)}" />
-{alternates}
-  <meta name="theme-color" content="#6A4DFF" />{og}
+{alternates + chr(10) if alternates else ''}  <meta name="theme-color" content="#6A4DFF" />{og}
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />{font}
   <link rel="stylesheet" href="/styles.css" />
@@ -517,8 +557,8 @@ def head(kind, code, folder, html_lang, og_locale):
 def page(kind, code, folder, html_lang, og_locale, short):
     c = C[code]
     top = head(kind, code, folder, html_lang, og_locale) + '\n' + consent(code) + '\n\n' + header(kind, code, folder, short) + '\n\n'
-    if kind == 'home':
-        main = f'  <main>\n{indent(with_badges(read("home", code), code), 4)}\n  </main>\n\n'
+    if kind == 'home' or kind in ONE_LANGUAGE:
+        main = f'  <main>\n{indent(with_badges(read(kind, code), code), 4)}\n  </main>\n\n'
     else:
         eyebrow, h1, sub = ((c['help_eyebrow'], c['help_h1'], c['help_sub']) if kind == 'help'
                             else ('Zayvori', COOKIES[code]['h1'], COOKIES[code]['sub']))
@@ -553,6 +593,8 @@ def sitemap():
         alts = [(hr, url(kind, f)) for (_, f, _, hr, _, _, _) in LANGS] + [('x-default', url(kind, ''))]
         for (_, f, *_rest) in LANGS:
             out += entry(url(kind, f), alts, UPDATED[kind])
+    for kind, one in ONE_LANGUAGE.items():
+        out += f'  <url><loc>{SITE}{url(kind, "")}</loc><lastmod>{one["updated"]}</lastmod></url>\n'
     out += f'  <url><loc>{SITE}/privacy.html</loc><lastmod>2027-01-01</lastmod></url>\n'
     out += f'  <url><loc>{SITE}/terms.html</loc><lastmod>2026-12-16</lastmod></url>\n'
     out += f'  <url><loc>{SITE}/press.html</loc><lastmod>2026-12-16</lastmod></url>\n</urlset>\n'
@@ -575,6 +617,12 @@ def main():
             os.makedirs(os.path.dirname(out), exist_ok=True)
             io.open(out, 'w', encoding='utf-8', newline='\n').write(html)
             print('wrote', os.path.relpath(out, ROOT))
+    for kind in ONE_LANGUAGE:
+        code, folder, html_lang, _, og_locale, _, short = LANGS[0]
+        out = os.path.join(ROOT, kind, 'index.html')
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        io.open(out, 'w', encoding='utf-8', newline='\n').write(page(kind, code, folder, html_lang, og_locale, short))
+        print('wrote', os.path.relpath(out, ROOT))
     for name in HAND_MADE:
         path = os.path.join(ROOT, name)
         html = io.open(path, encoding='utf-8').read()
