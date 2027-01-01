@@ -3,9 +3,11 @@
 Run from the repo root:  python tools/make_pages.py
 
 - home-src/<lang>.html is the home page's <main> content; help-src/<lang>.html
-  is the help page's body (inside .legal__body). Edit those, never the
-  generated index.html / help.html files (English at the root, the others in
-  /<lang>/).
+  and cookies-src/<lang>.html are the help and cookie pages' bodies (inside
+  .legal__body). Edit those, never the generated index.html / help.html /
+  cookies.html files (English at the root, the others in /<lang>/).
+- The cookie banner's words are in COOKIES below. The hand-made pages (privacy,
+  terms, press) get the English banner too, between their CONSENT comments.
 - This script adds the shared head (canonical, hreflang alternates for every
   language plus x-default, Open Graph, and on the home page the
   SoftwareApplication data), the header with the globe language menu, the
@@ -16,7 +18,8 @@ Run from the repo root:  python tools/make_pages.py
   language's anchors differ from English's.
 - English pages carry a small redirect: a visitor arriving from outside the
   site whose browser's first language is one of the others goes to that
-  language's page, keeping the query (campaign tags) and the #section.
+  language's page, keeping the query (campaign tags), the #section and, as
+  ?from=, the host of the site or search engine that sent the visitor.
   ?lang=en stops it. It reads the browser's language and the referrer and
   stores nothing. Search engines crawl in English and aren't redirected.
 - One Spanish (Latin America's) and one Portuguese (Brazil's), for every
@@ -30,7 +33,9 @@ PLAY = 'https://play.google.com/store/apps/details?id=com.zayvori.workflow'
 APPSTORE = 'https://apps.apple.com/app/zayvori-next-step-to-do-list/id6843317455'
 SITE = 'https://zayvori.com'
 # When each kind of page last changed, for the sitemap
-UPDATED = {'home': '2027-01-01', 'help': '2026-12-16'}
+UPDATED = {'home': '2027-01-01', 'help': '2026-12-16', 'cookies': '2027-01-01'}
+FILES = {'home': 'index.html', 'help': 'help.html', 'cookies': 'cookies.html'}
+HAND_MADE = ('privacy.html', 'terms.html', 'press.html')
 
 # code, folder, html lang, hreflang, og:locale, name in itself, menu code
 LANGS = [
@@ -139,6 +144,150 @@ C = {
         help_eyebrow='說明', help_h1='Zayvori 如何運作', help_sub='值得知道的重點，簡短說明。'),
 }
 
+# The cookie page, and the cookie banner on every page (analytics.js shows it; hidden without scripts).
+COOKIES = {
+    'en': dict(
+        title='Cookies and website statistics — Zayvori',
+        desc='What zayvori.com counts, which cookies it sets if you accept them, and how to change your choice.',
+        h1='Cookies and website statistics',
+        sub='What this website counts, and your choice.',
+        text='May we use Google Analytics cookies to see where visits and store clicks come from?',
+        more='Details',
+        reject='Reject',
+        accept='Accept',
+        accepted='Your choice now: accepted.',
+        rejected='Your choice now: rejected.',
+        label='Cookie choice',
+        settings='Cookie settings',
+    ),
+    'es': dict(
+        title='Cookies y estadísticas del sitio — Zayvori',
+        desc='Qué cuenta zayvori.com, qué cookies usa si las aceptas y cómo cambiar tu elección.',
+        h1='Cookies y estadísticas del sitio',
+        sub='Qué cuenta este sitio web, y tu elección.',
+        text='¿Nos permites usar cookies de Google Analytics para ver de dónde vienen las visitas y los clics a las tiendas?',
+        more='Detalles',
+        reject='Rechazar',
+        accept='Aceptar',
+        accepted='Tu elección actual: aceptadas.',
+        rejected='Tu elección actual: rechazadas.',
+        label='Elección de cookies',
+        settings='Configurar cookies',
+    ),
+    'pt': dict(
+        title='Cookies e estatísticas do site — Zayvori',
+        desc='O que o zayvori.com conta, quais cookies usa se você aceitar e como mudar sua escolha.',
+        h1='Cookies e estatísticas do site',
+        sub='O que este site conta, e a sua escolha.',
+        text='Podemos usar cookies do Google Analytics para ver de onde vêm as visitas e os cliques nas lojas?',
+        more='Detalhes',
+        reject='Recusar',
+        accept='Aceitar',
+        accepted='Sua escolha atual: aceitos.',
+        rejected='Sua escolha atual: recusados.',
+        label='Escolha de cookies',
+        settings='Configurar cookies',
+    ),
+    'fr': dict(
+        title='Cookies et statistiques du site — Zayvori',
+        desc='Ce que zayvori.com compte, les cookies utilisés si vous les acceptez et comment changer d’avis.',
+        h1='Cookies et statistiques du site',
+        sub='Ce que ce site compte, et votre choix.',
+        text='Acceptez-vous les cookies Google Analytics, pour voir d’où viennent les visites et les clics vers les stores&#8239;?',
+        more='Détails',
+        reject='Refuser',
+        accept='Accepter',
+        accepted='Votre choix actuel&#8239;: acceptés.',
+        rejected='Votre choix actuel&#8239;: refusés.',
+        label='Choix des cookies',
+        settings='Gérer les cookies',
+    ),
+    'de': dict(
+        title='Cookies und Website-Statistik — Zayvori',
+        desc='Was zayvori.com zählt, welche Cookies es setzt, wenn du zustimmst, und wie du deine Wahl änderst.',
+        h1='Cookies und Website-Statistik',
+        sub='Was diese Website zählt, und deine Wahl.',
+        text='Dürfen wir mit Cookies von Google Analytics sehen, woher Besuche und Store-Klicks kommen?',
+        more='Details',
+        reject='Ablehnen',
+        accept='Akzeptieren',
+        accepted='Deine aktuelle Wahl: akzeptiert.',
+        rejected='Deine aktuelle Wahl: abgelehnt.',
+        label='Cookie-Auswahl',
+        settings='Cookie-Einstellungen',
+    ),
+    'it': dict(
+        title='Cookie e statistiche del sito — Zayvori',
+        desc='Cosa conta zayvori.com, quali cookie usa se li accetti e come cambiare la tua scelta.',
+        h1='Cookie e statistiche del sito',
+        sub='Cosa conta questo sito, e la tua scelta.',
+        text='Possiamo usare i cookie di Google Analytics per vedere da dove arrivano visite e clic sugli store?',
+        more='Dettagli',
+        reject='Rifiuta',
+        accept='Accetta',
+        accepted='La tua scelta attuale: accettati.',
+        rejected='La tua scelta attuale: rifiutati.',
+        label='Scelta dei cookie',
+        settings='Impostazioni cookie',
+    ),
+    'id': dict(
+        title='Cookie dan statistik situs — Zayvori',
+        desc='Apa yang dihitung zayvori.com, cookie apa yang dipakai jika Anda setuju, dan cara mengubah pilihan.',
+        h1='Cookie dan statistik situs',
+        sub='Apa yang dihitung situs ini, dan pilihan Anda.',
+        text='Boleh kami memakai cookie Google Analytics untuk melihat asal kunjungan dan klik ke toko aplikasi?',
+        more='Detail',
+        reject='Tolak',
+        accept='Terima',
+        accepted='Pilihan Anda saat ini: diterima.',
+        rejected='Pilihan Anda saat ini: ditolak.',
+        label='Pilihan cookie',
+        settings='Pengaturan cookie',
+    ),
+    'ja': dict(
+        title='Cookie とサイトの統計 — Zayvori',
+        desc='zayvori.com が集計する内容、同意した場合に使う Cookie、選択の変更方法について。',
+        h1='Cookie とサイトの統計',
+        sub='このサイトが集計する内容と、あなたの選択について。',
+        text='訪問やストアへのクリックの経路を知るため、Google アナリティクスの Cookie を使ってもよいですか？',
+        more='詳細',
+        reject='拒否する',
+        accept='同意する',
+        accepted='現在の選択：同意',
+        rejected='現在の選択：拒否',
+        label='Cookie の選択',
+        settings='Cookie の設定',
+    ),
+    'ko': dict(
+        title='쿠키와 웹사이트 통계 — Zayvori',
+        desc='zayvori.com이 집계하는 내용, 동의하면 사용하는 쿠키, 선택을 바꾸는 방법을 안내해요.',
+        h1='쿠키와 웹사이트 통계',
+        sub='이 웹사이트가 집계하는 내용과 내 선택이에요.',
+        text='방문과 스토어 클릭이 어디에서 오는지 보기 위해 Google 애널리틱스 쿠키를 사용해도 될까요?',
+        more='자세히',
+        reject='거부',
+        accept='동의',
+        accepted='현재 선택: 동의',
+        rejected='현재 선택: 거부',
+        label='쿠키 선택',
+        settings='쿠키 설정',
+    ),
+    'zh-hant': dict(
+        title='Cookie 與網站統計 — Zayvori',
+        desc='zayvori.com 統計哪些內容、你同意後會使用哪些 Cookie，以及如何更改選擇。',
+        h1='Cookie 與網站統計',
+        sub='這個網站統計哪些內容，以及你的選擇。',
+        text='可以使用 Google Analytics 的 Cookie，了解造訪和商店點擊的來源嗎？',
+        more='詳情',
+        reject='拒絕',
+        accept='同意',
+        accepted='目前的選擇：同意',
+        rejected='目前的選擇：拒絕',
+        label='Cookie 選擇',
+        settings='Cookie 設定',
+    ),
+}
+
 GLOBE = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" '
          'aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>')
 CARET = ('<svg class="nav__lang-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" '
@@ -151,7 +300,9 @@ REDIRECT = ('  <script>/* Visitors from outside the site whose browser prefers a
             "var t=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase(),l=t.split('-')[0];if(l==='in')l='id';"
             "if(l==='zh')l=/hant|-tw|-hk|-mo/.test(t)?'zh-hant':'';"
             f"if({OTHERS!r}.indexOf(l)<0)return;"
-            "location.replace('/'+l+(location.pathname==='/index.html'?'/':location.pathname)+location.search+location.hash);}catch(e){}})();</script>\n")
+            # The next page's referrer would be this one, so the host that sent the visitor goes along (analytics.js reads and removes it).
+            "var s=location.search;try{var r=new URL(document.referrer);if(/^https?:$/.test(r.protocol)&&!q.get('utm_source')){q.set('from',r.host);s='?'+q;}}catch(e){}"
+            "location.replace('/'+l+(location.pathname==='/index.html'?'/':location.pathname)+s+location.hash);}catch(e){}})();</script>\n")
 
 # The two store badges (hero and download card): home-src fragments hold <!--STORE-BADGES-->.
 # Drawn in CSS and inline SVG, so the page makes no third-party requests.
@@ -198,7 +349,7 @@ def with_badges(html, code):
 
 
 def url(kind, folder):
-    page = '' if kind == 'home' else 'help.html'
+    page = '' if kind == 'home' else FILES[kind]
     return f'/{folder}/{page}' if folder else f'/{page}'
 
 
@@ -208,6 +359,18 @@ def read(kind, code):
 
 def indent(s, n):
     return '\n'.join((' ' * n + l) if l.strip() else l for l in s.split('\n'))
+
+
+def consent(code):
+    k = COOKIES[code]
+    folder = next(f for (c, f, *_rest) in LANGS if c == code)
+    return f'''  <section class="consent" aria-label="{k['label']}" tabindex="-1" data-nosnippet hidden>
+    <p class="consent__text">{k['text']} <a href="{url('cookies', folder)}">{k['more']}</a> <strong data-consent-now="granted" hidden>{k['accepted']}</strong><strong data-consent-now="denied" hidden>{k['rejected']}</strong></p>
+    <div class="consent__buttons">
+      <button type="button" class="btn btn--sm" data-consent="denied">{k['reject']}</button>
+      <button type="button" class="btn btn--sm" data-consent="granted">{k['accept']}</button>
+    </div>
+  </section>'''
 
 
 def header(kind, code, folder, short):
@@ -269,6 +432,7 @@ def footer(kind, code, folder):
           <span>© 2026 Zayvori</span>
           <a href="/privacy.html">{c['privacy']}</a>
           <a href="/terms.html">{c['terms']}</a>
+          <button type="button" data-cookie-settings hidden>{COOKIES[code]['settings']}</button>
           <a href="mailto:support@zayvori.com">support@zayvori.com</a>
         </div>
         <div class="footer__socials">
@@ -291,7 +455,8 @@ def footer(kind, code, folder):
 
 def head(kind, code, folder, html_lang, og_locale):
     c = C[code]
-    title, desc = (c['home_title'], c['home_desc']) if kind == 'home' else (c['help_title'], c['help_desc'])
+    title, desc = {'home': (c['home_title'], c['home_desc']), 'help': (c['help_title'], c['help_desc']),
+                   'cookies': (COOKIES[code]['title'], COOKIES[code]['desc'])}[kind]
     alternates = '\n'.join(f'  <link rel="alternate" hreflang="{hr}" href="{SITE}{url(kind, f)}" />' for (_, f, _, hr, _, _, _) in LANGS)
     alternates += f'\n  <link rel="alternate" hreflang="x-default" href="{SITE}{url(kind, "")}" />'
     og = ''
@@ -354,23 +519,25 @@ def head(kind, code, folder, html_lang, og_locale):
 
 def page(kind, code, folder, html_lang, og_locale, short):
     c = C[code]
-    top = head(kind, code, folder, html_lang, og_locale) + '\n' + header(kind, code, folder, short) + '\n\n'
+    top = head(kind, code, folder, html_lang, og_locale) + '\n' + consent(code) + '\n\n' + header(kind, code, folder, short) + '\n\n'
     if kind == 'home':
         main = f'  <main>\n{indent(with_badges(read("home", code), code), 4)}\n  </main>\n\n'
     else:
+        eyebrow, h1, sub = ((c['help_eyebrow'], c['help_h1'], c['help_sub']) if kind == 'help'
+                            else ('Zayvori', COOKIES[code]['h1'], COOKIES[code]['sub']))
         main = f'''  <main>
     <section class="legal-hero doodles">
       <div class="container">
-        <span class="eyebrow">{c['help_eyebrow']}</span>
-        <h1>{c['help_h1']}</h1>
-        <p>{c['help_sub']}</p>
+        <span class="eyebrow">{eyebrow}</span>
+        <h1>{h1}</h1>
+        <p>{sub}</p>
       </div>
     </section>
 
     <section class="legal doodles">
       <div class="container">
         <div class="legal__body">
-{indent(read("help", code), 10)}
+{indent(read(kind, code), 10)}
         </div>
       </div>
     </section>
@@ -385,18 +552,18 @@ def sitemap():
         links = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{u}" />' for h, u in alts)
         return f'  <url>\n    <loc>{SITE}{loc}</loc><lastmod>{updated}</lastmod>{links}\n  </url>\n'
     out = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-    for kind in ('home', 'help'):
+    for kind in FILES:
         alts = [(hr, url(kind, f)) for (_, f, _, hr, _, _, _) in LANGS] + [('x-default', url(kind, ''))]
         for (_, f, *_rest) in LANGS:
             out += entry(url(kind, f), alts, UPDATED[kind])
-    out += f'  <url><loc>{SITE}/privacy.html</loc><lastmod>2026-12-16</lastmod></url>\n'
+    out += f'  <url><loc>{SITE}/privacy.html</loc><lastmod>2027-01-01</lastmod></url>\n'
     out += f'  <url><loc>{SITE}/terms.html</loc><lastmod>2026-12-16</lastmod></url>\n'
     out += f'  <url><loc>{SITE}/press.html</loc><lastmod>2026-12-16</lastmod></url>\n</urlset>\n'
     io.open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write(out)
 
 
 def main():
-    for kind, filename in (('home', 'index.html'), ('help', 'help.html')):
+    for kind, filename in FILES.items():
         anchors = None
         for code, folder, html_lang, _, og_locale, _, short in LANGS:
             if not os.path.exists(os.path.join(ROOT, f'{kind}-src', f'{code}.html')):
@@ -411,6 +578,14 @@ def main():
             os.makedirs(os.path.dirname(out), exist_ok=True)
             io.open(out, 'w', encoding='utf-8', newline='\n').write(html)
             print('wrote', os.path.relpath(out, ROOT))
+    for name in HAND_MADE:
+        path = os.path.join(ROOT, name)
+        html = io.open(path, encoding='utf-8').read()
+        new, n = re.subn(r'(<!-- CONSENT:[^>]*-->\n).*?(  <!-- /CONSENT -->)', lambda m: m[1] + consent('en') + '\n' + m[2], html, flags=re.S)
+        if n != 1:
+            sys.exit(f'{name}: no CONSENT comments for the cookie banner')
+        io.open(path, 'w', encoding='utf-8', newline='\n').write(new)
+        print('cookie banner in', name)
     sitemap()
     print('wrote sitemap.xml')
 

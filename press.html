@@ -18,6 +18,16 @@
 </head>
 <body>
 
+  <!-- CONSENT: written by tools/make_pages.py -->
+  <section class="consent" aria-label="Cookie choice" tabindex="-1" data-nosnippet hidden>
+    <p class="consent__text">May we use Google Analytics cookies to see where visits and store clicks come from? <a href="/cookies.html">Details</a> <strong data-consent-now="granted" hidden>Your choice now: accepted.</strong><strong data-consent-now="denied" hidden>Your choice now: rejected.</strong></p>
+    <div class="consent__buttons">
+      <button type="button" class="btn btn--sm" data-consent="denied">Reject</button>
+      <button type="button" class="btn btn--sm" data-consent="granted">Accept</button>
+    </div>
+  </section>
+  <!-- /CONSENT -->
+
   <header class="nav">
     <div class="nav__inner container">
       <a href="/" class="nav__logo" aria-label="Zayvori — home">
@@ -150,6 +160,7 @@
           <span>© 2026 Zayvori</span>
           <a href="privacy.html">Privacy policy</a>
           <a href="terms.html">Terms of use</a>
+          <button type="button" data-cookie-settings hidden>Cookie settings</button>
           <a href="mailto:support@zayvori.com">support@zayvori.com</a>
         </div>
         <div class="footer__socials">

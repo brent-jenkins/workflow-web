@@ -280,7 +280,147 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zayvori.com/zh-hant/help.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zayvori.com/help.html" />
   </url>
-  <url><loc>https://zayvori.com/privacy.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url>
+    <loc>https://zayvori.com/cookies.html</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zayvori.com/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://zayvori.com/es/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://zayvori.com/pt/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://zayvori.com/fr/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://zayvori.com/de/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://zayvori.com/it/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://zayvori.com/id/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zayvori.com/ja/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://zayvori.com/ko/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zayvori.com/zh-hant/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zayvori.com/cookies.html" />
+  </url>
+  <url>
+    <loc>https://zayvori.com/es/cookies.html</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zayvori.com/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://zayvori.com/es/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://zayvori.com/pt/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://zayvori.com/fr/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://zayvori.com/de/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://zayvori.com/it/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://zayvori.com/id/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zayvori.com/ja/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://zayvori.com/ko/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zayvori.com/zh-hant/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zayvori.com/cookies.html" />
+  </url>
+  <url>
+    <loc>https://zayvori.com/pt/cookies.html</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zayvori.com/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://zayvori.com/es/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://zayvori.com/pt/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://zayvori.com/fr/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://zayvori.com/de/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://zayvori.com/it/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://zayvori.com/id/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zayvori.com/ja/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://zayvori.com/ko/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zayvori.com/zh-hant/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zayvori.com/cookies.html" />
+  </url>
+  <url>
+    <loc>https://zayvori.com/fr/cookies.html</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zayvori.com/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://zayvori.com/es/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://zayvori.com/pt/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://zayvori.com/fr/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://zayvori.com/de/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://zayvori.com/it/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://zayvori.com/id/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zayvori.com/ja/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://zayvori.com/ko/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zayvori.com/zh-hant/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zayvori.com/cookies.html" />
+  </url>
+  <url>
+    <loc>https://zayvori.com/de/cookies.html</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zayvori.com/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://zayvori.com/es/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://zayvori.com/pt/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://zayvori.com/fr/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://zayvori.com/de/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://zayvori.com/it/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://zayvori.com/id/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zayvori.com/ja/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://zayvori.com/ko/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zayvori.com/zh-hant/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zayvori.com/cookies.html" />
+  </url>
+  <url>
+    <loc>https://zayvori.com/it/cookies.html</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zayvori.com/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://zayvori.com/es/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://zayvori.com/pt/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://zayvori.com/fr/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://zayvori.com/de/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://zayvori.com/it/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://zayvori.com/id/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zayvori.com/ja/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://zayvori.com/ko/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zayvori.com/zh-hant/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zayvori.com/cookies.html" />
+  </url>
+  <url>
+    <loc>https://zayvori.com/id/cookies.html</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zayvori.com/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://zayvori.com/es/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://zayvori.com/pt/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://zayvori.com/fr/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://zayvori.com/de/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://zayvori.com/it/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://zayvori.com/id/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zayvori.com/ja/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://zayvori.com/ko/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zayvori.com/zh-hant/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zayvori.com/cookies.html" />
+  </url>
+  <url>
+    <loc>https://zayvori.com/ja/cookies.html</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zayvori.com/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://zayvori.com/es/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://zayvori.com/pt/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://zayvori.com/fr/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://zayvori.com/de/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://zayvori.com/it/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://zayvori.com/id/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zayvori.com/ja/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://zayvori.com/ko/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zayvori.com/zh-hant/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zayvori.com/cookies.html" />
+  </url>
+  <url>
+    <loc>https://zayvori.com/ko/cookies.html</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zayvori.com/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://zayvori.com/es/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://zayvori.com/pt/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://zayvori.com/fr/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://zayvori.com/de/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://zayvori.com/it/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://zayvori.com/id/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zayvori.com/ja/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://zayvori.com/ko/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zayvori.com/zh-hant/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zayvori.com/cookies.html" />
+  </url>
+  <url>
+    <loc>https://zayvori.com/zh-hant/cookies.html</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zayvori.com/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://zayvori.com/es/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://zayvori.com/pt/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://zayvori.com/fr/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://zayvori.com/de/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://zayvori.com/it/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://zayvori.com/id/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zayvori.com/ja/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://zayvori.com/ko/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zayvori.com/zh-hant/cookies.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zayvori.com/cookies.html" />
+  </url>
+  <url><loc>https://zayvori.com/privacy.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://zayvori.com/terms.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://zayvori.com/press.html</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>
