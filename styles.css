@@ -296,8 +296,9 @@ body:has(> .consent:not([hidden])) { padding-bottom: 110px; } /* so it never hid
 .describe h2 { font-size: clamp(30px, 4vw, 42px); margin-top: 10px; }
 .describe__copy p { color: var(--muted); margin-top: 16px; font-size: 18px; }
 .describe__copy .describe__note { font-size: 15px; }
-.describe__copy .describe__more { margin: 24px 0; }
-@media (max-width: 480px) { .describe__more .btn { padding: 14px 20px; font-size: 15px; text-align: center; } }
+.describe__copy .describe__more { margin: 28px 0; }
+.describe__more .btn { padding: 18px 30px; font-size: 18px; }
+@media (max-width: 480px) { .describe__more .btn { padding: 16px 20px; font-size: 17px; text-align: center; } }
 .describe__shots { display: flex; justify-content: center; align-items: flex-start; }
 .describe__shots .phone--small { width: 250px; margin: 0; }
 @media (max-width: 900px) {
