@@ -375,19 +375,16 @@ body:has(> .consent:not([hidden])) { padding-bottom: 110px; } /* so it never hid
 .download__card .btn { margin-top: 30px; background: #fff; color: var(--violet); }
 .download__soon { display: block; margin-top: 18px; font-size: 14px; opacity: .85; }
 .download__soon a { color: inherit; }
-/* The App Store and Google Play badges (tools/make_pages.py), drawn here so the page makes no third-party requests. */
-.stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+/* The App Store and Google Play badges (tools/make_pages.py): the stores' own files, kept in assets/badges so the page makes no third-party requests. */
+.stores { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
 .download .stores { justify-content: center; }
 .hero__cta .stores { margin-top: 0; }
 .hero__cta { align-items: center; }
-.store-badge { display: inline-flex; align-items: center; gap: 12px; padding: 12px 24px; min-width: 180px;
-  background: var(--ink); color: #fff; text-decoration: none; border-radius: 14px; box-shadow: 0 10px 24px rgba(11, 11, 19, .35);
-  transition: transform .2s ease, box-shadow .2s ease; }
-.store-badge:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(11, 11, 19, .45); }
-.store-badge svg { width: 24px; height: 24px; flex-shrink: 0; }
-.store-badge span { text-align: left; }
-.store-badge small { display: block; font-size: 11px; opacity: .75; }
-.store-badge strong { display: block; font-family: var(--display); font-size: 17px; font-weight: 600; }
+/* The stores' own artwork: no shadow, hover movement or recoloring, and a quarter of the height clear around each. */
+.store-badge { display: block; border-radius: 9px; }
+.store-badge img { display: block; width: auto; height: 52px; margin: 0; border-radius: 0; box-shadow: none; }
+@media (max-width: 480px) { .stores { gap: 11px; } .store-badge img { height: 44px; } }
+@media (max-width: 340px) { .store-badge img { height: 40px; } } /* Apple's minimum */
 
 /* ---------- Footer ---------- */
 .footer { padding: 48px 0 40px; color: var(--muted); font-size: 15px; }

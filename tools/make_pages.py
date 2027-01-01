@@ -305,35 +305,32 @@ REDIRECT = ('  <script>/* Visitors from outside the site whose browser prefers a
             "location.replace('/'+l+(location.pathname==='/index.html'?'/':location.pathname)+s+location.hash);}catch(e){}})();</script>\n")
 
 # The two store badges (hero and download card): home-src fragments hold <!--STORE-BADGES-->.
-# Drawn in CSS and inline SVG, so the page makes no third-party requests.
-# code: (Apple small line, Apple aria label, Play small line, Play aria label)
+# The stores' own artwork, in each page's language, served from assets/badges. Both stores' rules:
+# never redraw, recolor, animate or translate a badge; the App Store's (the black one) first; Google
+# Play's at least as large; clear space of a quarter of the height. To update, download them again:
+#   https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/<en-us, es-mx…>
+#   https://play.google.com/intl/en_us/badges/static/images/badges/<en, es-419…>_badge_web_generic.png
+#   (only its transparent margin is trimmed, so the two line up)
+# code: (App Store link label, Google Play link label, width of each badge at 52 px high)
 BADGE = {
-    'en': ('Download on the', 'Download Zayvori on the App Store', 'Get it on', 'Get Zayvori on Google Play'),
-    'es': ('Descárgalo en el', 'Descarga Zayvori en el App Store', 'Disponible en', 'Descarga Zayvori en Google Play'),
-    'pt': ('Baixar na', 'Baixe o Zayvori na App Store', 'Disponível no', 'Baixe o Zayvori no Google Play'),
-    'fr': ('Télécharger dans l’', 'Télécharger Zayvori dans l’App Store', 'Disponible sur', 'Télécharger Zayvori sur Google Play'),
-    'de': ('Laden im', 'Zayvori im App Store laden', 'Jetzt bei', 'Zayvori bei Google Play holen'),
-    'it': ('Scarica su', 'Scarica Zayvori da App Store', 'Disponibile su', 'Scarica Zayvori da Google Play'),
-    'id': ('Download di', 'Unduh Zayvori di App Store', 'Dapatkan di', 'Dapatkan Zayvori di Google Play'),
-    'ja': ('ダウンロード', 'App Store で Zayvori を入手', '今すぐ入手', 'Google Play で Zayvori を入手'),
-    'ko': ('다운로드하기', 'App Store에서 Zayvori 받기', '다운로드하기', 'Google Play에서 Zayvori 받기'),
-    'zh-hant': ('立即下載', '在 App Store 下載 Zayvori', '立即下載', '在 Google Play 下載 Zayvori'),
+    'en': ('Download Zayvori on the App Store', 'Get Zayvori on Google Play', 156, 175),
+    'es': ('Descarga Zayvori en el App Store', 'Descarga Zayvori en Google Play', 156, 175),
+    'pt': ('Baixe o Zayvori na App Store', 'Baixe o Zayvori no Google Play', 156, 175),
+    'fr': ('Télécharger Zayvori dans l’App Store', 'Télécharger Zayvori sur Google Play', 164, 175),
+    'de': ('Zayvori im App Store laden', 'Zayvori bei Google Play holen', 156, 175),
+    'it': ('Scarica Zayvori da App Store', 'Scarica Zayvori da Google Play', 156, 175),
+    'id': ('Unduh Zayvori di App Store', 'Dapatkan Zayvori di Google Play', 156, 175),
+    'ja': ('App Store で Zayvori を入手', 'Google Play で Zayvori を入手', 142, 175),
+    'ko': ('App Store에서 Zayvori 받기', 'Google Play에서 Zayvori 받기', 169, 175),
+    'zh-hant': ('在 App Store 下載 Zayvori', '在 Google Play 下載 Zayvori', 142, 175),
 }
-APPLE_SVG = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.15 6.9c-.95 0-2.42-1.08-3.96-1.04-2.04.03-3.91 1.18-4.96 3.01-2.12 3.68-.55 9.1 1.52 12.09 1.01 1.45 2.2 3.09 3.79 3.04 1.52-.07 2.09-.99 3.94-.99 1.83 0 2.35.99 3.96.95 1.64-.03 2.68-1.48 3.68-2.95 1.16-1.69 1.64-3.33 1.66-3.42-.04-.01-3.18-1.22-3.22-4.86-.03-3.04 2.48-4.49 2.6-4.56-1.43-2.09-3.62-2.32-4.39-2.38-2-.16-3.68 1.09-4.62 1.09zm3.38-3.07c.84-1.01 1.4-2.43 1.25-3.83-1.21.05-2.66.81-3.53 1.82-.78.9-1.45 2.34-1.27 3.71 1.34.1 2.71-.69 3.55-1.7"/></svg>')
-PLAY_SVG = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.18 23.76c.33.19.71.24 1.08.14l12.64-9.73-2.79-2.79L3.18 23.76zM.49 1.17C.18 1.52 0 2.04 0 2.7v18.6c0 .66.18 1.18.49 1.52l.08.08L11 12.49v-.24L.57 1.09l-.08.08zM21.46 10.35l-2.9-1.67-3.12 3.12 3.12 3.13 2.92-1.68c.83-.48.83-1.25-.02-1.9zM4.26.09L16.9 9.83l-2.79 2.79L3.18.24C3.51.06 3.93.1 4.26.09z"/></svg>')
 
 
 def badges(code):
-    a_small, a_label, p_small, p_label = BADGE[code]
+    a_label, p_label, a_w, p_w = BADGE[code]
     return f'''<div class="stores">
-  <a href="{APPSTORE}" class="store-badge" target="_blank" rel="noopener" aria-label="{a_label}">
-    {APPLE_SVG}
-    <span><small>{a_small}</small><strong>App Store</strong></span>
-  </a>
-  <a href="{PLAY}" class="store-badge" target="_blank" rel="noopener" aria-label="{p_label}">
-    {PLAY_SVG}
-    <span><small>{p_small}</small><strong>Google Play</strong></span>
-  </a>
+  <a href="{APPSTORE}" class="store-badge" target="_blank" rel="noopener" aria-label="{a_label}"><img src="/assets/badges/app-store-{code}.svg" width="{a_w}" height="52" alt="" /></a>
+  <a href="{PLAY}" class="store-badge" target="_blank" rel="noopener" aria-label="{p_label}"><img src="/assets/badges/google-play-{code}.png" width="{p_w}" height="52" alt="" /></a>
 </div>'''
 
 
