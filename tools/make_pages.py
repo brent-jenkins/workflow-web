@@ -399,7 +399,10 @@ def header(kind, code, folder, short):
         <a href="{home}#premium">{c['premium']}</a>
 ''' if kind == 'home' or kind in ONE_LANGUAGE else '')
     current = ' aria-current="page"' if kind == 'help' else ''
-    return f'''  <header class="nav">
+    here = ' aria-current="page"' if kind == 'faq' else ''
+    faq = f'        <a href="/faq/"{here}>FAQ</a>\n' if code == 'en' else ''  # the FAQ is in English only
+    long = ' nav--long' if extra and code == 'en' else ''  # see styles.css
+    return f'''  <header class="nav{long}">
     <div class="nav__inner container">
       <a href="{home}" class="nav__logo" aria-label="{c['home']}">
         <img class="brandmark" src="/assets/favicon.svg" alt="" width="34" height="34" />
@@ -409,7 +412,7 @@ def header(kind, code, folder, short):
         <a href="{home}#why">{c['why']}</a>
         <a href="{home}#templates">{c['templates']}</a>
 {extra}        <a href="{url('help', folder)}"{current}>{c['help']}</a>
-        <a href="{PLAY}" class="btn btn--primary btn--sm" target="_blank" rel="noopener">{c['download']}</a>
+{faq}        <a href="{PLAY}" class="btn btn--primary btn--sm" target="_blank" rel="noopener">{c['download']}</a>
       </nav>
       <details class="nav__lang">
         <summary aria-label="{c['language']}" title="{c['language']}">{GLOBE}<span>{short}</span>{CARET}</summary>
