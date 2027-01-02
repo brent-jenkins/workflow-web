@@ -63,7 +63,7 @@
   });
 })();
 
-// The home page's wide video ([data-story], English only so far). The file is fetched only as it comes near the screen,
+// The home page's wide video ([data-story]). The file is fetched only as it comes near the screen,
 // never on phones, where styles.css hides the section. It plays while it can be seen, unless the visitor paused it.
 // With "reduce motion" on the device it waits for the button. Stores nothing.
 (function () {
